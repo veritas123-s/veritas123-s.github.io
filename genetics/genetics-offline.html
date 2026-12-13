@@ -3649,7 +3649,16 @@ $('zoom').onclick=()=>{let z=$('scroll').parentNode.classList.toggle('zoom');$('
 $('link').onclick=async()=>{let value=(location.protocol==='file:'?'https://veritas123-s.github.io/genetics/':location.href.split('#')[0])+url();try{await navigator.clipboard.writeText(value);notify('已复制本节链接')}catch{prompt('本节链接',value)}};
 $('help').onclick=$('more').onclick=()=>{pause();$('guide').showModal()};document.querySelectorAll('dialog a').forEach(a=>{a.target='_blank';a.rel='noopener noreferrer'});
 $('pop').onclick=()=>{if(!contents())return window.open(sec.embed,'_blank','noopener');let html=contents()[sec.embed.split('#')[0]],u=URL.createObjectURL(new Blob([html],{type:'text/html;charset=utf-8'}));window.open(u+(sec.id==='trp'?'#trp':''),'_blank','noopener');setTimeout(()=>URL.revokeObjectURL(u),60000)};
-$('save').onclick=()=>{let a=document.createElement('a');a.href=contents()?location.href.split('#')[0]:'genetics-offline.html';a.download='遗传与胚胎发育_全程动画.html';a.click()};
+if(location.protocol==='file:'){
+ $('save').textContent=contents()?'已离线':'打开离线版';
+}
+$('save').onclick=()=>{
+ if(location.protocol==='file:'){
+   if(contents())notify('已是完整离线版，复制当前 HTML 文件即可保留。');
+   else location.href='genetics-offline.html'+url();
+   return
+ }
+ let a=document.createElement('a');a.href=contents()?location.href.split('#')[0]:'genetics-offline.html';a.download='遗传与胚胎发育_全程动画.html';a.click()};
 function printSheet(){
  if(sec.embed)return;pause();$('paper').innerHTML=steps.map(([title,desc],i)=>'<article><small>'+esc(sec.code+'　'+sec.title+'　'+(sec.modes?.[m]||''))+'</small><h3>'+(i+1)+' · '+esc(title)+'</h3><svg viewBox="0 0 960 480">'+sec.draw(i+.995,m)+'</svg><p>'+esc(desc)+'</p></article>').join('')
 }
