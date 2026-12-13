@@ -1,0 +1,1764 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>蛋白质翻译 · 离线交互讲义</title>
+<style>
+:root{--ink:#132e3c;--slate:#4b6572;--teal:#007d73;--pale:#e6f6f2;--line:#d9e6e6;--page:#f4f8f8;--white:#fff;--font:"Microsoft YaHei","PingFang SC","Noto Sans SC",Arial,sans-serif}
+*{box-sizing:border-box}body{color:var(--ink);background:var(--page);margin:0;font:400 16px/1.68 var(--font)}[hidden]{display:none!important}button,select,input{font:inherit;color:inherit}button{border:0;background:none;cursor:pointer;line-height:1.45;padding:0}button:disabled{opacity:.36;cursor:default}button:not(:disabled){transition:background .2s,color .2s,box-shadow .2s}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #3580ca;outline-offset:3px}a{color:#006f6a;text-underline-offset:3px}svg{display:block}button svg{flex:none}h1,h2,h3,p,figure{margin:0}h1,h2,h3{line-height:1.4}b,strong{font-weight:700}body:has(dialog[open]){overflow:hidden}
+.wrap{width:min(1240px,94%);margin:0 auto}header{background:white;border-bottom:1px solid var(--line)}.bar,.row,.brand,.mainnav,.outlineBtn,.ctl,.stagehead,.leg,.progress,.actions,.by,.opts,.righttop,.noteTitle{display:flex;align-items:center}.bar,.by,.stagehead,.actions,.righttop{justify-content:space-between}.bar{min-height:75px;gap:20px}.brand{gap:12px;font-size:22px;letter-spacing:-.65px;font-weight:750}.brand small{font-size:14px;font-weight:500;letter-spacing:.05em;color:#56727e;border-left:1px solid var(--line);padding-left:15px;margin-left:4px}.mainnav{height:75px;gap:34px}.mainnav button{height:100%;color:var(--slate);border-bottom:3px solid transparent;padding-top:3px;font-weight:550}.mainnav button.active,.mainnav button:hover{color:var(--teal);border-color:var(--teal)}.outlineBtn{gap:7px;font-size:15px;border:1px solid #ccdedd;padding:8px 15px;border-radius:9px;background:#fff}.outlineBtn:hover,.ctl:hover:not(:disabled){background:#edf6f4}
+main{padding:28px 0 18px}.headline{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:0 0 22px}.headline h1{font-size:clamp(25px,2vw,32px);letter-spacing:-.03em}.seq{font:600 17px/1.6 Consolas,monospace;display:flex;align-items:center;gap:9px;color:var(--slate)}.seq span{letter-spacing:.08em;border-radius:6px;padding:2px 8px;font-family:Consolas,monospace}.seq span:nth-child(1){color:#225b98;background:#e1ecfd}.seq span:nth-child(2){color:#ae5418;background:#ffebd5}.seq span:nth-child(3){color:#087556;background:#d9f2e8}.seq span:nth-child(4){color:#a53a58;background:#fbe2e9}
+.chapterbar{display:grid;grid-template-columns:repeat(6,1fr);gap:5px;background:#e5efee;border:1px solid #dce8e6;padding:5px;border-radius:14px;margin-bottom:18px}.chapterbar button{display:flex;align-items:center;justify-content:center;gap:9px;padding:12px 2px;border-radius:10px;font-weight:600;color:var(--slate)}.chapterbar button.active{background:var(--teal);color:white;box-shadow:0 2px 4px #0f665b1c}.chapterbar button:not(.active):hover{background:white;color:var(--teal)}.chapterbar i{font-style:normal;color:inherit;opacity:.8;font-size:14px;font-weight:500}
+.panel{background:#fff;border:1px solid var(--line);border-radius:21px;box-shadow:0 4px 14px #0b3b4005;overflow:hidden}.theatre{display:grid;grid-template-columns:1.67fr 1fr;align-items:stretch;min-width:0}.screen{min-width:0;display:flex;flex-direction:column;justify-content:space-between;background-color:#f9fcfc;background-image:radial-gradient(circle,#bdd8d65c .86px,transparent 1px);background-size:17px 17px;border-right:1px solid var(--line);position:relative}.stagehead{padding:17px 22px 0;gap:8px}.stagehead .leg{gap:16px;font-size:14px;font-weight:500;color:#3f5d6d;flex-wrap:wrap}.leg span{display:inline-flex;align-items:center;gap:6px}.leg i{width:10px;height:10px;border-radius:50%}.stagehead button{padding:6px;color:var(--slate);border-radius:8px;background:white;border:1px solid var(--line)}
+#scene{width:100%;height:auto;aspect-ratio:760/482;font-family:var(--font);overflow:visible;max-height:510px;margin:auto}.stageNote{color:#567683;text-align:center;font-size:13px;padding:5px 10px 14px}.screen:fullscreen,.screen.big{position:fixed;inset:0;z-index:30;width:100%;height:100dvh;justify-content:center;align-items:center}.screen.big .stagehead{width:100%}.screen.big #scene{max-height:calc(100dvh - 164px);flex:auto}.screen.big .stageNote{display:none}body:has(.screen.big){overflow:hidden}
+.lesson{min-width:0;padding:clamp(20px,2.1vw,34px);display:flex;flex-direction:column;gap:15px}.eyebrow{color:var(--teal);font-size:14px;font-weight:700;letter-spacing:.055em}.counter{font-size:14px;font-variant-numeric:tabular-nums;color:var(--slate)}.lesson h2{font-size:clamp(22px,1.85vw,27px);letter-spacing:-.035em}.lesson p{line-height:1.78;color:#385464}.lesson .lead{color:var(--ink);font-weight:520;font-size:17px}.lesson p b{color:#00685f}.chips,.choice{display:flex;gap:6px;flex-wrap:wrap}.chips button,.choice button,.miniBtn{color:#006e66;border:1px solid #c8e5df;background:#f0faf8;border-radius:8px;padding:5px 11px;font-weight:600;font-size:14px}.chips button:hover,.miniBtn:hover,.choice button:hover{background:#dcf4ec}.choice button.on,.miniBtn.on{background:var(--teal);color:white}.cons{display:flex;align-items:center;gap:7px;padding:12px 0 0;color:#8a5014;border-top:1px solid #edf1ef;font-size:15px;font-weight:600;margin-top:auto}.cons svg{flex:none}.check{background:#e9f6f3;padding:13px 15px;border-radius:12px;font-size:15px;color:#115753}.check summary{cursor:pointer;font-weight:600;line-height:1.6}.check p{font-size:15px;margin:9px 0 0;line-height:1.67;color:#254e57}
+.transport{padding:16px 24px 19px;border-top:1px solid var(--line);background:white}.progress{width:100%;gap:5px;margin-bottom:12px}.progress button{flex:1;min-width:0;height:17px;display:flex;align-items:center;position:relative}.progress button i{display:block;width:100%;height:5px;border-radius:4px;background:#dfeaea}.progress button.past i{background:#79bfaf}.progress button.current i,.progress button:hover i{background:var(--teal);height:8px}.progress button.cut{margin-left:7px}.actions{gap:10px;flex-wrap:wrap}.ctl{justify-content:center;gap:7px;font-size:15px;font-weight:600;padding:10px 16px;border:1px solid #d8e4e4;border-radius:10px;color:#26465b;background:white;min-height:44px}.ctl.clear{padding:9px 10px;border-color:transparent}.ctl.main,.ctl.main:hover:not(:disabled){background:var(--teal);color:#fff;border-color:var(--teal);padding-inline:24px}.ctl.main:hover:not(:disabled){background:#00685e}.row{gap:10px}.actions .row:first-child{gap:5px}.keys{color:#68808c;font-size:13px}.below{margin-top:19px}.belowNav{display:flex;align-items:center;gap:25px;border-bottom:1px solid var(--line);padding:0 26px}.belowNav button{padding:17px 0 14px;font-size:16px;font-weight:600;color:var(--slate);border-bottom:3px solid transparent}.belowNav button.active{color:var(--teal);border-color:var(--teal)}.well{padding:25px 28px}.underText{color:var(--slate);line-height:1.88}.well h3,.noteTitle{margin-bottom:10px}.jumpgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px 24px;margin:18px 0 0}.jumpgrid button{text-align:left;font-size:15px;padding:10px;background:#f5f9f9;border-radius:8px}.jumpgrid button:hover,.jumpgrid .sel{background:var(--pale);color:var(--teal)}.jumpgrid span{font:600 14px Consolas,monospace;color:var(--teal);padding-right:12px}
+.noteTitle{font-size:19px;gap:8px}.topdesc{color:var(--slate);margin-top:8px}.energyGrid{display:grid;grid-template-columns:1fr 1fr;gap:30px}.energyGrid input{width:100%;accent-color:var(--teal)}.energyGrid label{display:block;margin:14px 0 6px}.energyGrid b{color:var(--teal)}.energyNum{padding:18px 22px;background:#eff8f7;border-radius:12px;line-height:2}.energyNum div{display:flex;justify-content:space-between;gap:12px}.energyNum .total{border-top:1px solid #c7e0dd;margin-top:8px;padding-top:8px}.glossGrid{display:grid;grid-template-columns:1fr 2.35fr;gap:19px;align-items:start}.factorList{display:grid;grid-template-columns:1fr 1fr;gap:9px;padding:20px}.factorList h3{grid-column:1/-1;color:var(--slate);font-size:15px;margin:6px 0 2px}.factorList button{border-radius:9px;border:1px solid #d4e4e5;background:#f8fbfb;text-align:left;padding:10px 12px;font-size:16px;font-weight:600}.factorList button.active,.factorList button:hover{color:white;background:var(--teal);border-color:var(--teal)}.factorDetail{padding:clamp(21px,3vw,42px)}.factorDetail h2{color:var(--ink);font-size:29px;margin:5px 0 14px}.factorDetail h2 span{display:block;font-size:19px;color:var(--slate);margin-top:5px;font-weight:500}.factorDetail h3{font-size:16px;color:var(--teal);margin:22px 0 6px}.factorDetail p{color:#34515e}.factorDetail .ctl{margin-top:25px}.factorDetail .miniart{width:100%;max-height:310px;background:#f5fafa;border-radius:14px;margin-top:23px}
+dialog{color:var(--ink);padding:0;border:1px solid var(--line);border-radius:18px;width:min(740px,94vw);max-height:85dvh;overscroll-behavior:contain}dialog::backdrop{background:#142f3ec0}dialog .by{padding:18px 23px;background:white;position:sticky;top:0;border-bottom:1px solid var(--line);z-index:2}dialog .jumpgrid{grid-template-columns:1fr 1fr;margin:0 0 15px}dialog h3{margin-bottom:8px;font-size:17px}dialog .close{font-size:26px;line-height:1.1;padding:3px 8px}.question{display:grid;grid-template-columns:1fr 280px;gap:20px;align-items:start}.qbox{padding:clamp(20px,3vw,40px)}.qbox h2{font-size:22px;line-height:1.7;margin:16px 0 24px}.answers{display:grid;gap:12px}.answers button{display:flex;align-items:center;text-align:left;border:1px solid var(--line);border-radius:12px;gap:14px;padding:14px 16px;line-height:1.65}.answers button span{font-weight:700;color:var(--slate)}.answers button:hover,.answers button.good{background:var(--pale);border-color:#6ab9a5}.answers button.bad{background:#fff2f3;border-color:#cf889a}.explain{color:var(--ink);line-height:1.8;padding:15px 18px;margin:20px 0;background:#f3f7f8;border-radius:12px}.qgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:16px 0}.qgrid button{border:1px solid var(--line);border-radius:9px;aspect-ratio:1}.qgrid button.cur{border-color:var(--teal);box-shadow:inset 0 0 0 1px var(--teal)}.qgrid button.yes{background:var(--pale);color:var(--teal)}.qgrid button.no{background:#ffebed;color:#a22a4d}.qbox .by{gap:9px;flex-wrap:wrap}.qbox .actions{margin-top:23px}.med{display:grid;grid-template-columns:repeat(2,1fr);gap:16px 28px}.med div{border-top:1px solid var(--line);padding:16px 0;color:var(--slate)}.med b{display:block;color:var(--ink);margin-bottom:4px}
+footer.wrap{margin:12px auto 32px;font-size:14px;color:var(--slate)}footer summary{cursor:pointer}footer p{margin:10px 0}footer a{display:inline-block;margin-right:15px;padding:3px 0}#stopChoice{padding:9px 0}.nojs{color:#a22a4d;text-align:center}
+@media(max-width:1040px){.theatre{grid-template-columns:1.4fr 1fr}.brand small,.keys{display:none}.mainnav{gap:22px}.leg span{font-size:13px}.stagehead .leg{gap:9px}.lesson{gap:12px}.chapterbar button{font-size:15px}.lesson p{line-height:1.65}.actions .ctl{padding-inline:11px}.stagehead{padding:16px 15px 0}.lesson .lead{font-size:16px}}
+@media(max-width:850px){.theatre,.question{grid-template-columns:1fr}.screen{border-right:0;border-bottom:1px solid var(--line)}#scene{max-height:435px}.lesson{padding:21px 24px}.mainnav{gap:15px}.brand{font-size:20px;gap:7px}.chapterbar i{display:none}.wrap{width:95%}.outlineBtn{padding:7px 11px}.jumpgrid{grid-template-columns:repeat(2,1fr)}.qgrid{grid-template-columns:repeat(10,1fr)}.glossGrid{grid-template-columns:1fr}.factorList{display:flex;flex-wrap:wrap;gap:7px;padding:15px}.factorList h3{display:none}.factorList button{font-size:14px;padding:7px 11px}.seq{font-size:15px}.screen .compactBar{display:flex}}
+@media(min-width:851px){.compactBar:not(.always){display:none}.screen.big .compactBar{display:flex}}
+@media(max-width:700px){main{padding-top:17px}.bar{min-height:auto;flex-wrap:wrap;padding-top:13px;gap:7px}.brand svg{width:33px;height:35px}.mainnav{order:3;width:100%;justify-content:space-between;height:48px;gap:6px}.mainnav button{font-size:15px}.outlineBtn{font-size:14px}.headline{align-items:flex-start;flex-direction:column;gap:9px;margin:0 0 15px}.headline h1{font-size:23px}.seq{gap:6px}.seq span{padding:1px 6px}.chapterbar{grid-template-columns:repeat(3,1fr);margin-bottom:13px;padding:4px;gap:2px}.chapterbar button{padding:9px 0;font-size:14px}.screen .stagehead{padding:12px 11px 0}.stagehead .leg{column-gap:8px;row-gap:3px}.leg span{font-size:12px;gap:3px}.leg i{width:8px;height:8px}.stageNote{display:none}.compactBar{padding:9px 12px}.lesson{padding:18px;gap:13px}.lesson h2{font-size:22px}.lesson .lead{font-size:16px}.actions{gap:6px}.actions .row,.actions .row:first-child{gap:6px}.actions .row:first-child{justify-content:space-between;width:100%}.actions .row:last-child{width:100%}.actions .ctl{flex:1;padding-inline:10px;white-space:nowrap;font-size:14px}.transport{padding:8px 14px 14px}.progress{margin-bottom:6px;gap:3px}.progress button.cut{margin-left:2px}.belowNav{gap:0;justify-content:space-between;padding:0 14px}.belowNav button{font-size:14px}.well{padding:17px}.energyGrid,.med{grid-template-columns:1fr;gap:14px}.jumpgrid,dialog .jumpgrid{grid-template-columns:1fr;gap:8px}.panel{border-radius:16px}.qgrid{grid-template-columns:repeat(5,1fr)}.qbox h2{font-size:19px}.qbox .actions .ctl{padding-inline:7px}.wrap{width:94%}.qbox{padding:18px}.factorDetail h2{font-size:24px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+@media(min-width:851px) and (max-height:940px){
+.bar{min-height:64px}.mainnav{height:64px}main{padding-top:18px}.headline{margin-bottom:15px}.headline h1{font-size:27px}.chapterbar{margin-bottom:13px}.chapterbar button{padding:10px 2px}.screen:not(.big) #scene{max-height:clamp(310px,calc(100dvh - 412px),465px)}.stagehead{padding-top:12px}.lesson{gap:11px;padding:22px}.lesson p{line-height:1.65}.transport{padding:9px 22px 14px}.progress{margin-bottom:7px}.stageNote{padding-bottom:12px}.cons{padding-top:10px}.check{padding:11px 13px}
+}
+@media(min-width:851px) and (max-height:815px){
+.theatre{grid-template-columns:1.52fr 1fr}.bar{min-height:57px}.mainnav{height:57px}main{padding-top:14px}.headline{margin-bottom:11px}.headline h1{font-size:25px}.chapterbar button{padding:8px 2px}.chapterbar{margin-bottom:11px}.lesson{padding:18px 21px;gap:10px}.lesson h2{font-size:23px}.lesson .lead{font-size:16px}.lesson p{line-height:1.6}.transport{padding:7px 20px 11px}.stageNote{padding:1px 9px 8px}.stagehead{padding-top:9px}.check{padding:10px}.cons{padding-top:8px}.stagehead .leg{font-size:13px}
+}
+@media(max-width:700px) and (orientation:portrait){
+.screen.big{height:100vw;width:100dvh;inset:50% auto auto 50%;transform:translate(-50%,-50%) rotate(90deg)}.screen.big #scene{max-height:calc(100vw - 96px)}.screen.big .compactBar{width:100%;padding:5px 22px}.screen.big .stagehead{padding-top:5px}
+}
+.screen.big .compactBar{width:min(740px,98%);margin:0 auto 10px}.screen.big .stagehead{max-width:1080px}
+#mainPanel{--eu:#6449a5;--vline:#d9e6e6}#mainPanel[data-mode-current="bac"] .eu,#mainPanel[data-mode-current="eu"] .ba{display:none}
+body{background:#f5f8f8}.wrap{max-width:1530px;width:94%;margin-inline:auto}
+main.wrap{padding-top:18px}.headline.twotitle{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;margin-bottom:16px}.twotitle h1{font-size:26px}.twotitle .seq{justify-self:end}
+.modes{display:flex;border-radius:13px;border:1px solid #d9e6e6;background:#e9f0f0;padding:4px;gap:4px}.modes button{font-size:16px;font-weight:600;padding:8px 20px;color:#44616e;border-radius:9px;white-space:nowrap}.modes button.active{background:var(--teal);color:white;box-shadow:0 2px 5px #064d4e15}.modes button[data-mode="eu"].active{background:#6449a5}
+#screen{border:none;width:100%;background:#faffff;display:flex;flex-direction:column;justify-content:flex-start}.screen .stagehead{width:100%;display:flex;justify-content:flex-start;gap:20px;padding:11px 20px;background:white;border-bottom:1px solid var(--vline)}.stagehead .leg{margin-right:auto}.trackLabel{font-weight:600;color:#365564;font-size:14px;display:flex;align-items:center;gap:10px}.trackLabel select{border:1px solid #c8dbdc;background:#f6fafa;color:#21424e;padding:6px 29px 6px 11px;border-radius:8px;font-size:14px;appearance:none;background-image:linear-gradient(45deg,transparent 50%,#285461 50%),linear-gradient(135deg,#285461 50%,transparent 50%);background-position:calc(100% - 15px) 52%,calc(100% - 10px) 52%;background-size:5px 5px;background-repeat:no-repeat}
+.panes,.readouts{display:grid;width:100%;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.plane{min-width:0;padding:9px 14px 0;background:linear-gradient(#f3fbfa,#fff 72%);display:flex;flex-direction:column;align-items:center;position:relative}.plane.eu{background:linear-gradient(#f7f6fe,#fff 72%)}[data-mode-current="pair"] .eu{border-left:1px solid var(--vline)}
+.cap{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;padding:1px 7px 8px}.cap b{font-size:19px;color:#026e64}.eu .cap b,.eu .eyebrow,.eu.lesson p b{color:var(--eu)}.cap span{font-weight:500;color:var(--slate);font-size:14px}.plane #scene,.plane #euScene{overflow:visible;margin:0;height:auto;width:100%;max-height:clamp(320px,calc(100dvh - 435px),530px);aspect-ratio:1080/658;font-family:var(--font)}.plane figcaption{font-size:16px;line-height:1.5;margin-block:10px 13px;text-align:center;color:#214959;font-weight:600;min-height:1.55em}.plane.eu figcaption{color:#554288}.plane svg [data-part]{transition:filter .2s}.plane svg [data-part]:hover{filter:drop-shadow(0 0 4px #efbd69)}
+#mainPanel:not([data-mode-current="pair"]) .panes,#mainPanel:not([data-mode-current="pair"]) .readouts{grid-template-columns:1fr}
+#mainPanel:not([data-mode-current="pair"]){display:grid;grid-template-columns:minmax(0,1.95fr) minmax(355px,1fr)}#mainPanel:not([data-mode-current="pair"]) #screen{background:white;border-right:1px solid var(--line);grid-row:1/4;grid-column:1}#mainPanel:not([data-mode-current="pair"]) .plane svg{max-height:clamp(335px,calc(100dvh - 400px),610px)}#mainPanel:not([data-mode-current="pair"]) .transport{margin-top:auto}#mainPanel:not([data-mode-current="pair"]) .readouts{align-self:start}#mainPanel:not([data-mode-current="pair"]) .compare{display:none}
+#mainPanel .transport{padding:8px 20px 14px;width:100%;border-top:1px solid var(--line)}.seekbox{display:flex;align-items:center;gap:15px;font-variant-numeric:tabular-nums;font-size:14px;color:#466775;margin-bottom:8px}.seekbox input{width:100%;margin:0;cursor:ew-resize;height:23px;accent-color:var(--teal);background:transparent}.actions .where{color:#295361;font-size:15px;font-weight:600}.actions .ctl{white-space:nowrap}.actions .ctl.main{min-width:128px}#cue{white-space:nowrap}.compare{border-top:1px solid var(--line);background:#eaf6f4;color:#143e48;padding:15px 24px;text-align:center;line-height:1.7}.compare b{color:#006a60;margin-right:15px}
+.eu .chips button{color:#5b429d;background:#f5f2ff;border-color:#ddd6f7}.eu .check{color:#563d90;background:#f5f2ff}.readouts .lesson{padding:23px 28px;gap:13px}.readouts .lesson p{line-height:1.78}.readouts .lesson h2{font-size:23px}.readouts .lesson .cons{margin-top:5px}.readouts .lesson details{margin-top:auto}.belowNav{flex-wrap:wrap}.trackLabel select{max-width:13rem}
+#mainPanel #switcher{display:flex;align-items:center;gap:14px;justify-content:center;padding:12px;flex-wrap:wrap;background:white;border-bottom:1px solid var(--line);font-size:14px}#stopChoice{padding:0}.below{margin-top:16px}.screen.big#screen{width:100vw;height:100dvh;background:white;justify-content:center;align-items:center;overflow:auto}.screen.big#screen .stagehead{max-width:none}.screen.big#screen .plane svg{max-height:calc(100dvh - 251px)}.screen.big#screen .transport{margin-top:0}#prog{display:none}
+@media(max-width:1150px){.wrap{width:96%}.twotitle .seq{gap:4px;font-size:15px}.modes button{padding:7px 13px}#mainPanel:not([data-mode-current="pair"]){display:block}.plane{padding-inline:6px}.plane figcaption{font-size:15px}.readouts .lesson{padding:19px}.screen .stagehead{gap:9px}.actions .where{display:none}}
+@media(min-width:1151px){#mainPanel:not([data-mode-current="pair"]) .where{display:none}}
+@media(max-width:850px){.headline.twotitle{grid-template-columns:1fr auto;gap:10px}.twotitle h1{font-size:22px}.twotitle .modes{grid-column:1/3;grid-row:2}.modes button{flex:1}.screen .stagehead{padding:9px 11px}.stagehead .leg{gap:6px}.trackLabel{gap:5px}.trackLabel select{max-width:155px}.panes,.readouts{grid-template-columns:1fr}.plane{padding:10px 6px 0}.plane figcaption{margin-block:8px}.cap{padding-bottom:5px}.cap b{font-size:17px}.plane.eu,.eu.lesson{border-top:1px solid var(--line)}[data-mode-current="pair"] .eu{border-left:none}.compare{padding:13px;font-size:15px}.readouts .lesson h2{font-size:20px}.screen.big#screen{inset:0;transform:none}.screen.big#screen .plane svg{max-height:calc(100dvh - 251px)}#mainPanel[data-mode-current="pair"] .screen.big#screen .plane svg{max-height:calc((100dvh - 349px)/2)}.cap span{font-size:13px}}
+@media(max-width:700px){.wrap{width:96%}.twotitle .seq{font-size:13px;gap:3px}.twotitle .seq span{padding:1px 4px}.twotitle h1{font-size:19px}.headline.twotitle{margin-bottom:10px}main.wrap{padding-top:11px}.stagehead .leg{display:none}.screen .stagehead{justify-content:space-between}.trackLabel select{font-size:14px;max-width:200px}.cap{padding-block:0 4px}.plane figcaption{font-size:14px;line-height:1.45}.plane{padding-top:7px}.actions{gap:3px}#mainPanel .transport{padding:4px 12px 9px}.transport .actions .ctl{padding:7px 10px;min-height:38px}.actions .ctl.main{min-width:104px}.seekbox{gap:8px;margin-bottom:4px}.belowNav{gap:9px}.belowNav button{font-size:14px;padding:12px 0}.screen.big#screen .stagehead{padding:4px 10px}.screen.big#screen .plane figcaption{font-size:13px}.screen.big#screen{justify-content:flex-start}.screen.big .panes{margin:auto}.modes button{font-size:14px;padding:8px 3px}}
+@media(max-width:420px){.twotitle h1{font-size:17px}.twotitle .seq{font-size:12px}.brand{font-size:18px}.belowNav{justify-content:flex-start;gap:8px 14px}}
+@media(max-height:550px) and (orientation:landscape){.screen.big .panes{grid-template-columns:1fr 1fr}.screen.big#screen .plane svg,#mainPanel[data-mode-current="pair"] .screen.big#screen .plane svg{max-height:calc(100dvh - 200px)}.screen.big .cap{display:none}.screen.big#screen{justify-content:flex-start}.screen.big .stagehead{padding:2px 10px}.screen.big .plane figcaption{font-size:13px}.screen.big .transport{padding:2px 9px}.screen.big#screen .actions .row{width:auto}}
+
+
+#paper{display:none}
+@media print{
+@page{size:A4 portrait;margin:10mm}
+body>header,body>main,body>footer,body>dialog,#screen{display:none!important}
+body{background:white!important;print-color-adjust:exact;-webkit-print-color-adjust:exact;margin:0}
+#paper{display:block}
+#paper article{height:134mm;break-inside:avoid;display:flex;flex-direction:column;justify-content:center;gap:2.1mm}
+#paper article:nth-child(even){break-after:page}
+#paper article:last-child{break-after:auto}
+#paper svg{display:block;width:100%;height:auto;max-height:58mm}
+#paper article:nth-child(odd){border-bottom:1px solid #b8d2d0}
+#paper h2{font-size:14pt;color:#006b64;line-height:1.5}
+#paper p{font-size:10pt;line-height:1.55}
+#paper .pp{display:grid;grid-template-columns:1fr 1fr;gap:4mm}
+#paper h3{font-size:11pt;color:#00685d;margin:0 0 1mm}
+#paper h2 span{font-size:10pt;font-weight:500;float:right;color:#53768d}
+#paper .pp div+div h3{color:#624897}
+#paper p.comp{padding:2mm 3mm;background:#e8f4f3}
+}
+</style></head>
+<body>
+<header><div class="wrap bar">
+<div class="brand"><svg width="41" height="43" viewBox="0 0 44 44" aria-hidden="true"><path d="M4 23Q2 16 10 13Q12 4 23 5Q35 1 39 14Q44 21 36 24L8 25Z" fill="#008a7b"/><path d="M5 31Q8 27 16 30L36 28Q41 29 37 35Q33 42 21 39Q8 42 5 31" fill="#54a8bf"/><path d="M1 28L43 25" fill="none" stroke="#122f46" stroke-width="2.5" stroke-linecap="round"/><circle cx="19" cy="12" r="3.1" fill="#a8e7d5"/><circle cx="25" cy="17" r="3.1" fill="#fff1be"/></svg>蛋白质翻译<small>医学遗传学 · 离线版</small></div>
+<nav class="mainnav" aria-label="学习模式"><button data-page="walk" class="active">连续演示</button><button data-page="factors">因子速查</button><button data-page="extra">起始与加工</button><button data-page="quiz">随堂自测</button></nav>
+<button class="outlineBtn" id="catalog" data-icon="list">目录</button></div></header>
+<noscript><p class="nojs">请在启用 JavaScript 的浏览器里打开此页，查看逐步演示。</p></noscript>
+<main class="wrap">
+<section id="walk" class="section">
+<div class="headline twotitle"><h1>翻译全过程</h1>
+<nav class="modes" aria-label="选择对照方式"><button data-mode="pair">同步对照</button><button data-mode="bac">只看细菌</button><button data-mode="eu">只看真核</button></nav>
+<div class="seq" aria-label="两条模板的编码序列">5′<span>AUG</span><span>UUU</span><span>GGU</span><span id="stopLabel">UAA</span>3′</div></div>
+<div id="chapters" hidden></div>
+<div id="mainPanel" class="panel" data-mode-current="pair">
+<div class="screen" id="screen">
+<div class="stagehead">
+<div class="leg"><span><i style="background:#2b68bf"></i>① 起始</span><span><i style="background:#bd591d"></i>② Phe</span><span><i style="background:#008164"></i>③ Gly</span></div>
+<label class="trackLabel">追踪<select id="track" aria-label="选择要追踪的分子"></select></label>
+<button id="expand" aria-label="放大演示" title="放大演示"></button></div>
+<div class="panes">
+<figure class="plane ba"><div class="cap"><b>细菌</b><span>70S · SD 定位</span></div>
+<svg id="scene" viewBox="0 0 1080 658" role="img" aria-label="同一组细菌翻译元件的连续运动"></svg>
+<figcaption id="hint"></figcaption></figure>
+<figure class="plane eu"><div class="cap"><b>真核细胞质</b><span>80S · 帽依赖扫描</span></div>
+<svg id="euScene" viewBox="0 0 1080 658" role="img" aria-label="同一组真核翻译元件的连续运动"></svg>
+<figcaption id="euhint"></figcaption></figure>
+</div>
+<div class="transport">
+<div class="seekbox"><span id="elapsed">00:00</span><input id="scrub" type="range" min="0" max="166" step="0.02" value="0" aria-label="连续拖动翻译进度"><span>02:46</span></div>
+<div class="actions">
+<div class="row"><button class="ctl main" id="play"></button><button class="ctl clear" data-icon="again" id="replay">回到开头</button><button class="ctl clear" id="speed" aria-label="更改播放速度">1×</button></div>
+<div class="row where"><span id="cue"></span></div>
+<div class="row"><button class="ctl" data-act="prev">上一动作</button><button class="ctl" data-act="next">下一动作</button></div></div></div>
+</div>
+<div id="compare" class="compare"></div>
+<div id="switcher"><span>终止密码子</span><div class="choice" id="stopChoice"></div><div id="rfs" class="choice"></div></div>
+<div class="readouts"><article class="lesson ba" id="readB"></article><article class="lesson eu" id="readE"></article></div>
+</div>
+<section class="panel below">
+<nav class="belowNav" aria-label="学习补充"><button data-sub="notes" class="active">本步笔记</button><button data-sub="codes">读码练习</button><button data-sub="polys">多核糖体</button><button data-sub="bill">能量计算</button><button data-sub="medical">医学联系</button></nav>
+<div class="well" id="notes"><h3 class="noteTitle" id="noteTitle"></h3><p id="note" class="underText"></p><div id="near" class="jumpgrid"></div></div>
+<div class="well" id="codes" hidden><div id="genetic-code">
+  <style>
+  #genetic-code{--gc-ink:#132e3c;--gc-green:#007d73;--gc-soft:#e6f6f2;--gc-line:#d4e6e5;--gc-sub:#476370;--gc-gold:#9b5009;--gc-blue:#225eaa;background:white;color:var(--gc-ink);font:400 16px/1.7 "Microsoft YaHei","PingFang SC",sans-serif;container-type:inline-size}
+  #genetic-code *{box-sizing:border-box}
+  #genetic-code h3{color:var(--gc-ink);font-size:1.12em;line-height:1.55;font-weight:700;margin:0 0 8px}
+  #genetic-code p{margin:6px 0 0;font-size:1em;color:var(--gc-sub)}
+  #genetic-code b{color:var(--gc-ink);font-weight:700}
+  #genetic-code .gc-panes{display:grid;grid-template-columns:1fr 1fr;gap:32px}
+  #genetic-code .gc-part{min-width:0;padding:4px 0}
+  #genetic-code .gc-panes>.gc-part+div{border-left:1px solid var(--gc-line);padding-left:32px}
+  #genetic-code .gc-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+  #genetic-code .gc-line{justify-content:space-between;gap:6px 12px}
+  #genetic-code button,#genetic-code select{appearance:none;min-width:44px;min-height:42px;border:1px solid #bad5d3;border-radius:10px;background:white;color:var(--gc-ink);font:600 15px/1.4 "Microsoft YaHei","PingFang SC",sans-serif;cursor:pointer;padding:7px 13px;transition:background .18s ease,color .18s ease;box-shadow:none;letter-spacing:0}
+  #genetic-code button[aria-pressed=true]{background:var(--gc-green);border-color:var(--gc-green);color:white}
+  #genetic-code button[aria-pressed=false]:hover,#genetic-code select:hover{background:var(--gc-soft)}
+  #genetic-code :focus-visible{outline:3px solid #3777d0;outline-offset:3px}
+  #genetic-code .gc-sequence{display:flex;gap:10px;align-items:center;justify-content:center;padding:19px 0;font-weight:700}
+  #genetic-code .gc-sequence label{position:relative;width:min(23%,77px);min-width:48px}
+  #genetic-code .gc-sequence label:after{content:"";position:absolute;right:12px;top:45%;width:6px;height:6px;border-right:2px solid var(--gc-green);border-bottom:2px solid var(--gc-green);transform:rotate(45deg);pointer-events:none}
+  #genetic-code select{width:100%;font:700 23px/1.2 Consolas,monospace;color:var(--gc-green);padding:10px 23px 10px 8px;text-align:center;text-align-last:center}
+  #genetic-code .gc-result{padding:12px 16px;border-radius:12px;background:var(--gc-soft);min-height:94px}
+  #genetic-code .gc-result strong{font-size:1.1em;color:var(--gc-green)}
+  #genetic-code .gc-result p{margin-top:3px;color:var(--gc-ink)}
+  #genetic-code .gc-bonds{display:block;margin:4px auto;width:min(100%,365px);height:auto}
+  #genetic-code .gc-bonds text{font-family:"Microsoft YaHei","PingFang SC",sans-serif;text-anchor:middle}
+  #genetic-code .gc-frame{margin-top:20px;padding-top:18px;border-top:1px solid var(--gc-line)}
+  #genetic-code .gc-strand{display:flex;align-items:flex-start;gap:8px;margin-top:12px}
+  #genetic-code .gc-triplet{flex:1 1 0;text-align:center;max-width:130px;min-width:0}
+  #genetic-code .gc-triplet>span{display:block;font:bold 20px/1.4 Consolas,monospace;letter-spacing:.08em;padding:7px 0;border-radius:9px;background:#edf4ff;color:var(--gc-blue)}
+  #genetic-code .gc-triplet>span.gc-incomplete{background:#f2f4f7;color:var(--gc-sub)}
+  #genetic-code .gc-triplet>span.gc-stop{color:#954567;background:#ffedf2}
+  #genetic-code .gc-triplet i{color:var(--gc-gold);font-style:normal;background:#ffe5b0}
+  #genetic-code .gc-triplet>small{display:block;font-size:15px;line-height:1.6;margin-top:3px;color:var(--gc-ink)}
+  #genetic-code .gc-ref{font-size:14px;margin-top:14px;display:flex;flex-wrap:wrap;gap:6px 16px}
+  #genetic-code .gc-ref a{color:var(--gc-sub);text-underline-offset:3px}
+  @container (max-width:765px){
+    #genetic-code .gc-panes{grid-template-columns:1fr;gap:18px}
+    #genetic-code .gc-panes>.gc-part+div{padding:18px 0 0;border-left:none;border-top:1px solid var(--gc-line)}
+    #genetic-code .gc-result{min-height:auto}
+  }
+  @container (max-width:430px){
+    #genetic-code .gc-row{gap:6px}
+    #genetic-code button{padding:8px 10px;font-size:14px;min-height:44px}
+    #genetic-code .gc-strand{gap:4px}
+    #genetic-code .gc-triplet>span{font-size:17px;letter-spacing:0}
+    #genetic-code .gc-triplet>small{font-size:14px}
+    #genetic-code .gc-sequence{gap:5px}
+    #genetic-code .gc-sequence label:after{right:9px}
+  }
+  </style>
+  <div class="gc-panes">
+    <div class="gc-part">
+      <h3>三个碱基能读出什么？</h3>
+      <p>按 mRNA 的 5′ 到 3′ 方向选三个碱基。标准遗传密码中，61 个密码子编码氨基酸，3 个提示终止。</p>
+      <div class="gc-sequence">
+        <span>5′</span>
+        <label><select aria-label="密码子第一个碱基"></select></label>
+        <label><select aria-label="密码子第二个碱基"></select></label>
+        <label><select aria-label="密码子第三个碱基"></select></label>
+        <span>3′</span>
+      </div>
+      <div class="gc-result" aria-live="polite" aria-atomic="true"></div>
+      <p><b>简并性</b>指多个密码子编码同一种氨基酸。标准密码中，只有甲硫氨酸和色氨酸各用一个密码子。</p>
+    </div>
+    <div class="gc-part">
+      <div class="gc-row gc-line">
+        <h3>一条 tRNA 怎样读两个密码子？</h3>
+        <div class="gc-row" role="group" aria-label="苯丙氨酸密码子">
+          <button type="button" data-gc-w="U" aria-pressed="true">UUU</button>
+          <button type="button" data-gc-w="C" aria-pressed="false">UUC</button>
+        </div>
+      </div>
+      <svg class="gc-bonds" viewBox="0 0 348 132" role="img" aria-label="反密码子与苯丙氨酸密码子的反平行配对">
+        <g fill="#476370" font-size="16">
+          <text x="42" y="35">密码子</text><text x="42" y="108">反密码子</text>
+          <text x="100" y="35">5′</text><text x="100" y="108">3′</text>
+          <text x="316" y="35">3′</text><text x="316" y="108">5′</text>
+        </g>
+        <g fill="#e1edff"><rect x="127" y="8" width="44" height="42" rx="10"/><rect x="187" y="8" width="44" height="42" rx="10"/></g>
+        <g fill="#e6f6f2"><rect x="127" y="81" width="44" height="42" rx="10"/><rect x="187" y="81" width="44" height="42" rx="10"/></g>
+        <rect x="247" y="8" width="44" height="115" rx="12" fill="#fff1d7"/>
+        <g stroke="#6a91aa" stroke-linecap="round" stroke-width="2.5"><path d="M149 55V76 M209 55V76"/><path class="gc-gbond" stroke="#ad5a0b" fill="none" d="M269 54L260 66L269 77"/></g>
+        <g font-size="23" font-weight="700">
+          <g fill="#225eaa"><text x="149" y="37">U</text><text x="209" y="37">U</text></g>
+          <g fill="#007d73"><text x="149" y="110">A</text><text x="209" y="110">A</text></g>
+          <g fill="#9b5009"><text class="gc-last" x="269" y="37">U</text><text x="269" y="110">G</text></g>
+        </g>
+      </svg>
+      <p class="gc-wob" aria-live="polite"></p>
+      <p>把反密码子按 5′ 到 3′ 重写，就是 <b>5′-GAA-3′</b>。右端的 G 是它的第一位，对着密码子的第三位。</p>
+    </div>
+  </div>
+  <div class="gc-frame">
+    <div class="gc-row gc-line">
+      <h3>在 AUG 后插入碱基，读码框会变吗？</h3>
+      <div class="gc-row" role="group" aria-label="选择插入的碱基">
+        <button type="button" data-gc-ins="" aria-pressed="true">原序列</button>
+        <button type="button" data-gc-ins="C" aria-pressed="false">插入 C</button>
+        <button type="button" data-gc-ins="CCC" aria-pressed="false">插入 CCC</button>
+      </div>
+    </div>
+    <div aria-live="polite" aria-atomic="true">
+      <div class="gc-strand"></div>
+      <p class="gc-answer"></p>
+    </div>
+  </div>
+  <div class="gc-ref">
+    <a href="https://www.ncbi.nlm.nih.gov/Taxonomy/Utils/wprintgc.cgi?chapter=tgencodes" target="_blank" rel="noopener noreferrer">NCBI 标准遗传密码表</a>
+    <a href="https://www.ncbi.nlm.nih.gov/books/NBK6136/" target="_blank" rel="noopener noreferrer">G–U 摆动配对</a>
+    <a href="https://www.ncbi.nlm.nih.gov/books/NBK21114/" target="_blank" rel="noopener noreferrer">移码突变</a>
+  </div>
+  <script>
+  (function(){
+    const gcRoot=document.getElementById('genetic-code');
+    const gcGet=s=>gcRoot.querySelector(s),gcAll=s=>Array.from(gcRoot.querySelectorAll(s));
+    const gcRNA='UCAG',gcTable='FFLLSSSSYY**CC*WLLLLPPPPHHQQRRRRIIIMTTTTNNKKSSRRVVVVAAAADDEEGGGG';
+    const gcNames={F:'Phe 苯丙氨酸',L:'Leu 亮氨酸',S:'Ser 丝氨酸',Y:'Tyr 酪氨酸',C:'Cys 半胱氨酸',W:'Trp 色氨酸',P:'Pro 脯氨酸',H:'His 组氨酸',Q:'Gln 谷氨酰胺',R:'Arg 精氨酸',I:'Ile 异亮氨酸',M:'Met 甲硫氨酸',T:'Thr 苏氨酸',N:'Asn 天冬酰胺',K:'Lys 赖氨酸',V:'Val 缬氨酸',A:'Ala 丙氨酸',D:'Asp 天冬氨酸',E:'Glu 谷氨酸',G:'Gly 甘氨酸','*':'终止信号'};
+    const gcDict={};let gi=0;
+    for(const a of gcRNA)for(const b of gcRNA)for(const c of gcRNA)gcDict[a+b+c]=gcTable[gi++];
+    const gcPicks=gcAll('select');
+    function gcDecode(){
+      const triplet=gcPicks.map(t=>t.value).join(''),k=gcDict[triplet];
+      const others=Object.keys(gcDict).filter(t=>gcDict[t]===k&&t!==triplet);
+      let note=others.length?'其他同义密码子有 '+others.join('、')+'。':'没有其他同义密码子。';
+      if(k==='M')note='起始处，细菌通常装入 fMet。延长时，AUG 编码 Met。';
+      if(k==='*')note='在细菌中，'+({'UAA':'RF1 或 RF2','UAG':'RF1','UGA':'RF2'})[triplet]+' 可识别这个终止密码子。';
+      gcGet('.gc-result').innerHTML='<strong>'+triplet+'　'+gcNames[k]+'</strong><p>'+note+'</p>';
+    }
+    gcPicks.forEach(sel=>{
+      for(const n of gcRNA)sel.add(new Option(n,n));
+      sel.value='U';sel.addEventListener('change',gcDecode);
+    });
+    function gcWob(last){
+      gcGet('.gc-last').textContent=last;
+      gcGet('.gc-gbond').setAttribute('d',last==='U'?'M269 54L260 66L269 77':'M269 54V77');
+      gcGet('.gc-wob').innerHTML=last==='U'?'<b>U 与 G 摆动配对。</b> 这条 tRNA 能读 UUU，带来的仍是苯丙氨酸。':'<b>C 与 G 常规配对。</b> 反密码子没变，同一条 tRNA 也能读 UUC。';
+    }
+    function gcFrame(ins){
+      const seq='AUG'+ins+'UUUGGUUAA';
+      let out='';
+      for(let j=0;j<seq.length;j+=3){
+        const trip=seq.slice(j,j+3),aa=gcDict[trip];
+        const colored=Array.from(trip,(b,k)=>j+k>=3&&j+k<3+ins.length?'<i>'+b+'</i>':b).join('');
+        const label=j===0?'fMet':!aa?'未读完':aa==='*'?'终止':gcNames[aa].split(' ')[0];
+        out+='<div class="gc-triplet"><span class="'+(!aa?'gc-incomplete':aa==='*'?'gc-stop':'')+'">'+colored+'</span><small>'+label+'</small></div>';
+      }
+      gcGet('.gc-strand').innerHTML=out;
+      gcGet('.gc-answer').innerHTML=ins===''?'从起始 AUG 开始，核糖体每次读三个碱基，连续且不重叠。UAA 是终止信号，成品只有三个氨基酸残基。':ins==='C'?'<b>插入一位，发生移码。</b> 原来的 UAA 被拆开了。图中最后一个 A 还凑不成密码子，这段序列内已没有同框终止信号。':'<b>插入三位，读码框保留。</b> 新增的 CCC 编码脯氨酸（Pro），后面三个密码子保持原样。';
+    }
+    function gcConnect(attr,run){
+      const items=gcAll('['+attr+']');
+      items.forEach(el=>el.addEventListener('click',()=>{
+        items.forEach(i=>i.setAttribute('aria-pressed',String(i===el)));run(el.getAttribute(attr));
+      }));
+      run(items[0].getAttribute(attr));
+    }
+    gcDecode();gcConnect('data-gc-w',gcWob);gcConnect('data-gc-ins',gcFrame);
+  })();
+  </script>
+</div>
+</div>
+<div id="polys" class="well" hidden><div id="polylab">
+  <style>
+    #polylab{font:400 16px/1.65 "Microsoft YaHei","PingFang SC",sans-serif;color:#132e3c;background:#fff;container-type:inline-size}
+    #polylab *{box-sizing:border-box}
+    #polylab p{margin:6px 0;color:#42606c;font-size:16px;line-height:1.7}
+    #polylab .pl-stage{display:block;width:100%;max-width:920px;margin:12px auto;background:#f6fafb;border-radius:16px}
+    #polylab .pl-stage text{font-family:"Microsoft YaHei","PingFang SC",sans-serif;font-size:18px;font-weight:600;text-anchor:middle;dominant-baseline:central;fill:#264854}
+    #polylab .pl-bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:10px 0}
+    #polylab button{appearance:none;cursor:pointer;min-height:44px;padding:7px 16px;border-radius:10px;background:white;color:#007d73;border:1px solid #b2d6d1;font:600 15px/1.45 "Microsoft YaHei","PingFang SC",sans-serif}
+    #polylab .pl-start{background:#007d73;border-color:#007d73;color:#fff;min-width:90px}
+    #polylab button:hover{filter:brightness(.94)}
+    #polylab :focus-visible{outline:3px solid #3777d0;outline-offset:3px}
+    #polylab .pl-time{appearance:auto;flex:1 1 155px;width:auto;min-width:105px;max-width:none;height:32px;accent-color:#007d73;background:none;cursor:pointer;padding:0;margin:0}
+    #polylab .pl-count{font-size:15px;color:#007d73;font-weight:700;white-space:nowrap}
+    #polylab .pl-state{color:#132e3c;margin-top:10px;min-height:1.7em}
+    @container (max-width:530px){#polylab .pl-time{order:4;flex-basis:100%}#polylab .pl-bar{gap:6px}#polylab button{padding:7px 10px}#polylab .pl-count{margin-left:auto}#polylab .pl-start{min-width:65px}#polylab .pl-stage text{font-size:20px}}
+  </style>
+  <p>多核糖体是同一条 mRNA 与多个核糖体组成的复合物。这里把模板换成长得多的编码区，方便看清三个核糖体如何依次从同一个 AUG 出发。</p>
+  <svg class="pl-stage" viewBox="0 0 860 366" role="img" aria-label="三个核糖体先后在同一个起点组装，沿同一条 mRNA 从 5′ 向 3′ 运动，各合成并释放一条独立的肽链，随后大小亚基分开回收。"></svg>
+  <div class="pl-bar">
+    <button type="button" class="pl-start">播放</button>
+    <button type="button" class="pl-back">回到起点</button>
+    <input class="pl-time" type="range" min="0" max="100" step="0.1" value="0" aria-label="多核糖体演示进度">
+    <span class="pl-count">已释放 0 / 3</span>
+  </div>
+  <p class="pl-state" aria-live="polite">左下方有三对待用的亚基。每一对都要从同一个起始密码子开始读。</p>
+  <p>越靠近 3′ 端的核糖体通常读得越远，肽链也越长。三条肽链的氨基酸顺序相同，颜色只用来追踪各自的来源。图中省略了 tRNA 和蛋白质因子。</p>
+  <script>
+  (function(){
+    const root=document.getElementById('polylab'),q=s=>root.querySelector(s);
+    const svg=q('.pl-stage'),play=q('.pl-start'),back=q('.pl-back'),slider=q('.pl-time'),state=q('.pl-state'),count=q('.pl-count');
+    const colors=['#2162b1','#007d73','#ad570f'],soft=['#cde1ff','#bdeae1','#ffe1b9'];
+    let W=860,T=0,last=0,raf=0,playing=false,nodes=[],ribbonLength=0;
+    const step=x=>Math.max(0,Math.min(1,x)),smooth=x=>{x=step(x);return x*x*(3-2*x)},mix=(x,y,k)=>x+(y-x)*k;
+    function setup(){
+      W=Math.min(900,Math.max(480,Math.round(svg.getBoundingClientRect().width||860)));
+      const s=W<620?122:155,f=W-s;
+      svg.setAttribute('viewBox','0 0 '+W+' 393');
+      let html='<rect x="12" y="10" width="'+(W-24)+'" height="61" rx="15" fill="#e3f2ef"/><text x="77" y="40">已释放的肽链</text>';
+      for(let i=0;i<3;i++)html+='<path d="M'+(W-312+i*102)+' 57h83" stroke="#aacfc9" stroke-width="2" stroke-linecap="round"/>';
+      html+='<text x="66" y="101">同一模板</text>';
+      html+='<rect x="34" y="223" width="'+(W-68)+'" height="14" rx="7" fill="#b8cbd2"/><text x="19" y="229">5′</text><text x="'+(W-19)+'" y="229">3′</text>';
+      for(let n=41;n<W-38;n+=12)html+='<path d="M'+n+' 226v8" stroke="#f6fafb" stroke-width="3"/>';
+      for(const [x,col,text] of [[s,'#007d73','AUG'],[f,'#954567','UAA']]){
+        html+='<rect x="'+(x-23)+'" y="222" width="46" height="16" rx="5" fill="'+col+'"/><text x="'+x+'" y="274" style="fill:'+col+'">'+text+'</text>';
+      }
+      const bay=W<620?158:194;
+      for(const [x,title] of [[12,'待用亚基'],[W-bay-12,'回收亚基']]){
+        html+='<rect x="'+x+'" y="292" width="'+bay+'" height="66" rx="14" fill="#e7eef2"/><text x="'+(x+bay/2)+'" y="374" style="fill:#55707a">'+title+'</text>';
+      }
+      html+='<text x="'+(W/2)+'" y="315" style="fill:#526f7d">读码方向</text><path d="M'+(W/2-52)+' 339h104l-11 -7m11 7l-11 7" stroke="#527781" stroke-width="2.5" stroke-linecap="round" fill="none"/>';
+      let strands='',ribs='';
+      for(let i=0;i<3;i++){
+        const color=colors[i],fill=soft[i];
+        strands+='<path class="pl-protein" stroke="'+color+'" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" fill="none" d="M0 0 Q-13 -10 0 -20 T0 -40 T0 -60 T0 -80"/>';
+        ribs+='<g class="pl-ribo" stroke="'+color+'" fill="'+fill+'" stroke-width="2.3"><g class="pl-lg"><path d="M-24 -9C-33 -15 -25 -39 -12 -39Q-3 -49 11 -40C27 -41 35 -13 22 -9Q0 -5 -24 -9Z"/><text x="0" y="-25" style="fill:'+color+';stroke:none;font-size:19px">'+(i+1)+'</text></g><g class="pl-sm"><path d="M-22 9Q-31 14 -22 22Q0 29 22 22Q31 14 22 9Q0 6 -22 9Z"/></g></g>';
+      }
+      svg.innerHTML=html+strands+ribs;
+      nodes=Array.from(svg.querySelectorAll('.pl-ribo'),(el,i)=>({el,lg:el.querySelector('.pl-lg'),sm:el.querySelector('.pl-sm'),chain:svg.querySelectorAll('.pl-protein')[i]}));
+      ribbonLength=nodes[0].chain.getTotalLength();
+      draw();
+    }
+    function draw(){
+      const compact=W<620,s=compact?122:155,f=W-s,bay=compact?158:194,base=compact?.68:.78;
+      let done=0,reading=0,joining=0;
+      nodes.forEach(({el,lg,sm,chain},i)=>{
+        const phase=T-i*18,enter=smooth(phase/8),read=step((phase-8)/44),exit=smooth((phase-56)/8),release=smooth((phase-52)/9);
+        const from=12+bay*(2.5-i)/3,to=W-12-bay*(i+.5)/3;
+        let x=mix(from,s,enter)+(f-s)*read+(to-f)*exit,y=325-95*enter+95*exit;
+        const join=smooth((phase-3)/5)-smooth((phase-56)/4),scale=mix(base,1,join);
+        el.setAttribute('transform','translate('+x+' '+y+') scale('+scale+')');
+        lg.setAttribute('transform','translate(0 '+((1-join)*2)+')');
+        sm.setAttribute('transform','translate(0 '+((1-join)*8)+')');
+        const px=mix(Math.min(x,f),W-312+102*i+1,smooth(release*1.55)),py=mix(191,38,release);
+        chain.setAttribute('transform','translate('+px+' '+py+') rotate('+(smooth(release*1.55)*90)+')');
+        chain.setAttribute('stroke-dasharray',(read*ribbonLength)+' '+(ribbonLength+12));
+        chain.setAttribute('stroke-width',Math.min(7,read*110));
+        if(phase>=52)done++;
+        else if(phase>=8)reading++;
+        else if(phase>0)joining++;
+      });
+      const msg=T>=100?'三条相同的肽链已经释放，三对亚基都可以再次使用。':done===3?'最后一条肽链脱离。大小亚基分开，回到右下方的回收区。':done?'到达 UAA 的核糖体先释放完整肽链，后面的核糖体仍在各自延长。':reading===3?'现在有三个核糖体同时读码。先出发的 1 号最靠近终点，肽链也最长。':reading===2?'两个核糖体共用一条模板，各自合成一条肽链。':reading===1?'1 号从 AUG 开始读码。起点腾出来后，2 号也可以开始组装。':joining?'1 号的大小亚基向起点靠近，依次加入起始复合物。':'左下方有三对待用的亚基。每一对都要从同一个起始密码子开始读。';
+      if(state.textContent!==msg)state.textContent=msg;
+      count.textContent='已释放 '+done+' / 3';
+      slider.value=T;
+    }
+    function pause(){playing=false;cancelAnimationFrame(raf);play.textContent=T>=100?'重播':'播放'}
+    function tick(now){
+      if(!playing)return;
+      if(!svg.getClientRects().length||document.hidden){pause();return}
+      T=Math.min(100,T+Math.min(80,now-last)/210);last=now;draw();
+      if(T>=100)pause();else raf=requestAnimationFrame(tick);
+    }
+    play.addEventListener('click',()=>{
+      if(playing){pause();return}
+      if(T>=100)T=0;
+      playing=true;play.textContent='暂停';last=performance.now();raf=requestAnimationFrame(tick);
+    });
+    back.addEventListener('click',()=>{T=0;pause();draw()});
+    slider.addEventListener('input',()=>{T=Number(slider.value);pause();draw()});
+    document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});
+    setup();
+    new ResizeObserver(()=>{if(svg.getBoundingClientRect().width>0)setup();else pause()}).observe(root);
+  })();
+  </script>
+</div>
+</div><div id="bill" class="well" hidden><div class="energyGrid">
+<div><h3>合成一条肽链要花多少能量？</h3><p class="underText">每装载一个氨基酸，ATP 裂解到 AMP，按 2 个高能磷酸键当量计。首个氨基酸直接就位，其后每加一个残基，进位和移位各用 1 分子 GTP。</p><label for="length">肽链长度　<b id="lenval">3</b> 个残基</label><input id="length" type="range" min="1" max="150" value="3"><div class="choice"><button data-len="3">本例三肽</button><button data-len="10">10 个</button><button data-len="100">100 个</button></div></div><div class="energyNum" id="amount"></div></div>
+<p class="topdesc">只算装载与标准延长，公式是 2n + 2(n − 1)。提纲里的“每延长一个残基耗 4 个高能磷酸键”包含新残基的装载。形成肽键这一步没有额外水解 ATP 或 GTP。细菌起始时 IF2 消耗的 1 GTP、RF3 周转以及回收时的 GTP 另计。真核起始、扫描、终止和回收能耗也不包含在此计算中。</p></div>
+<div id="medical" class="well" hidden><h3>翻译在哪一步出问题？</h3><p class="topdesc">先分清模板变了、读码出错、进位受阻和移位受阻，再判断合成会怎样变化。</p><div class="med">
+<div><b>密码子变化 · 镰状细胞病</b>β 珠蛋白基因编码链的 GAG 变成 GTG，mRNA 的 GAG 变成 GUG。成熟 β 链第 6 位由 Glu 变为 Val。阅读框没变，换掉一个残基。</div>
+<div><b>起始受抑 · eIF2α</b>细胞应激时，eIF2α 磷酸化可抑制 eIF2B 介导的核苷酸交换。可用的起始三元复合物减少，多数蛋白质的翻译随之降低。</div>
+<div><b>30S · 进位与解码</b>四环素类阻碍氨基酰-tRNA 在 A 位就位。链霉素等氨基糖苷类可干扰解码，使核糖体更容易读错密码子。</div>
+<div><b>50S · 延长受阻</b>氯霉素作用于肽酰转移酶中心，红霉素结合新生肽出口通道附近。两者均可使某些新生肽的延长停滞，具体位置受序列影响。</div>
+<div><b>提前终止 · 嘌呤霉素</b>它模拟氨基酰-tRNA 的末端，接受肽链后脱离核糖体，使翻译提前结束。此时 A 位原本可以是编码氨基酸的密码子。</div>
+<div><b>移位与周转 · EF-G 和 eEF2</b>夫西地酸使细菌 EF-G 难以从核糖体离开。真核细胞中，白喉毒素可使 eEF2 发生 ADP 核糖基化，阻断正常移位。</div>
+</div></div></section>
+</section>
+<section id="factors" class="section" hidden><div class="headline"><div><h1>因子速查</h1><p class="topdesc">选择分子，查看它的作用位置、能量消耗和易混点。</p></div></div><div class="glossGrid"><div class="panel factorList" id="factorList"></div><div class="panel factorDetail" id="factorDetail"></div></div></section>
+<section id="extra" class="section" hidden><div id="extra-study">
+<style>
+#extra-study{--xs-ink:#132e3c;--xs-muted:#486574;--xs-teal:#007d73;--xs-wash:#e6f6f2;--xs-border:#d5e5e6;max-width:1200px;margin:0 auto;color:var(--xs-ink);font:400 16px/1.75 "Microsoft YaHei","PingFang SC",system-ui,sans-serif;container-type:inline-size}
+#extra-study *{box-sizing:border-box}
+#extra-study :is(h2,h3,p,figure,ol,ul,dl,dd){margin:0;padding:0}
+#extra-study .xs-section{background:white;padding:clamp(15px,2.3vw,30px);border-radius:22px;border:1px solid var(--xs-border);margin-bottom:22px}
+#extra-study h2{font:700 clamp(21px,2.1vw,28px)/1.4 "Microsoft YaHei","PingFang SC",sans-serif;letter-spacing:0;color:var(--xs-ink)}
+#extra-study h3{font:700 20px/1.45 "Microsoft YaHei","PingFang SC",sans-serif;color:var(--xs-ink)}
+#extra-study .xs-note{color:var(--xs-muted);margin:7px 0 18px}
+#extra-study .xs-steps{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 15px}
+#extra-study button{display:inline-flex;align-items:center;justify-content:center;cursor:pointer;font-family:inherit;font-size:15px;line-height:1.4;font-weight:600;min-height:42px;border:1px solid var(--xs-border);background:#fff;color:#355668;padding:8px 15px;border-radius:12px;box-shadow:none;transition:background .18s,color .18s,border-color .18s;white-space:normal;letter-spacing:0}
+#extra-study button:hover{background:#f1f9f7;border-color:#7fc1b7}
+#extra-study button:focus-visible,#extra-study summary:focus-visible{outline:3px solid #db9a49;outline-offset:3px}
+#extra-study button[aria-pressed="true"]{background:var(--xs-teal);border-color:var(--xs-teal);color:white}
+#extra-study .xs-movie{min-width:0}
+#extra-study .xs-transport{display:flex;gap:8px;align-items:center;margin:10px 0}
+#extra-study .xs-transport input{width:0;min-width:55px;flex:1;height:32px;accent-color:var(--xs-teal);margin:0;cursor:pointer}
+#extra-study .xs-transport button{font-size:14px;min-height:40px;min-width:78px;padding:5px 8px}
+#extra-study .xs-transport button:last-child{min-width:62px}
+#extra-study .xs-demo{display:grid;grid-template-columns:minmax(0,1.43fr) minmax(285px,1fr);gap:clamp(15px,2.5vw,34px);align-items:center}
+#extra-study .xs-plate{position:relative;overflow:hidden;border-radius:17px;background:#f2f8fa;background-image:radial-gradient(circle at center,#d4e9ec .75px,transparent .9px);background-size:18px 18px;min-width:0}
+#extra-study .xs-plate svg{display:block;width:100%;height:auto;overflow:visible;max-width:none;max-height:none;position:relative}
+#extra-study .xs-plate text{font-family:"Microsoft YaHei","PingFang SC",sans-serif;letter-spacing:0}
+#extra-study .xs-copy p{margin-top:10px}
+#extra-study .xs-copy strong,#extra-study .xs-section dt{color:var(--xs-teal);font-weight:700}
+#extra-study .xs-foot{padding:12px 16px;margin-top:14px;border-left:3px solid var(--xs-teal);background:#f1faf7;border-radius:0 9px 9px 0;color:#1e605d}
+#extra-study details{border:0;border-top:1px solid var(--xs-border);border-radius:0;background:none;padding:14px 0 0;margin:18px 0 0;box-shadow:none}
+#extra-study summary{cursor:pointer;font-size:16px;font-weight:700;color:#245464}
+#extra-study details p{margin-top:10px;color:var(--xs-muted)}
+#extra-study .xs-vs{display:grid;grid-template-columns:minmax(110px,.56fr) 1fr 1.17fr;font-size:16px;line-height:1.55}
+#extra-study .xs-vs div{border-bottom:1px solid #e1edef;padding:13px 14px;overflow-wrap:anywhere}
+#extra-study .xs-vs div:nth-child(3n+1){color:var(--xs-ink);font-weight:600}
+#extra-study .xs-vs div:nth-child(-n+3){color:#14605e;background:#eaf7f4;font-weight:700}
+#extra-study .xs-vs div:nth-last-child(-n+3){border-bottom:none}
+#extra-study .xs-more{display:grid;grid-template-columns:8em 1fr;gap:12px 10px;margin-top:15px;color:var(--xs-muted)}
+#extra-study .xs-sources{font-size:14px;color:var(--xs-muted);display:flex;flex-wrap:wrap;gap:7px 20px;margin:0 0 20px}
+#extra-study .xs-sources a{font-size:14px;color:#176f77;text-decoration:underline;text-underline-offset:3px}
+@container (max-width:760px){
+ #extra-study .xs-section{padding:14px}
+ #extra-study .xs-demo{display:block}
+ #extra-study .xs-plate{margin-bottom:14px}
+ #extra-study .xs-steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(89px,1fr))}
+ #extra-study button{font-size:14px;min-height:43px;padding:7px 4px}
+ #extra-study .xs-vs{grid-template-columns:4.3em 1fr 1fr;font-size:14px}
+ #extra-study .xs-vs div{padding:10px 5px}
+ #extra-study .xs-more{grid-template-columns:1fr;gap:2px}
+ #extra-study .xs-more dd{margin-bottom:11px}
+}
+@media (prefers-reduced-motion:no-preference){
+ #extra-study .xs-arrive{animation:xs-arrive .5s ease-out both}
+ #extra-study .xs-scan{animation:xs-scan 1.25s cubic-bezier(.3,.3,.5,1) both}
+ #extra-study .xs-drop{animation:xs-drop .75s ease-out both}
+ #extra-study .xs-detach{animation:xs-detach .7s ease-in-out both}
+}
+@keyframes xs-arrive{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+@keyframes xs-scan{from{transform:translateX(var(--xs-from))}to{transform:translateX(0)}}
+@keyframes xs-drop{from{transform:translateY(-48px);opacity:.1}to{transform:translateY(0);opacity:1}}
+@keyframes xs-detach{from{transform:translateY(26px)}to{transform:translateY(0)}}
+</style>
+<section class="xs-section" aria-labelledby="xs-euk-title">
+  <h2 id="xs-euk-title">真核细胞怎样找到起始 AUG？</h2>
+  <p class="xs-note">以哺乳动物胞质中典型的帽依赖翻译为例。观察小亚基从哪里上车，又在哪里停下。</p>
+  <div class="xs-steps" role="group" aria-label="真核起始步骤" id="xs-init-buttons">
+   <button type="button" aria-pressed="true">装配 43S</button><button type="button" aria-pressed="false">识别帽子</button><button type="button" aria-pressed="false">扫描</button><button type="button" aria-pressed="false">锁定 AUG</button><button type="button" aria-pressed="false">结合 60S</button><button type="button" aria-pressed="false">形成 80S</button>
+  </div>
+  <div class="xs-demo">
+   <div class="xs-movie"><figure class="xs-plate" id="xs-init-figure"></figure>
+    <div class="xs-transport"><button type="button" id="xs-init-play" aria-pressed="false">连续播放</button><input id="xs-init-range" type="range" min="0" step=".001" max="5" value="0" aria-label="真核起始连续进度"><button type="button" id="xs-init-again">回起点</button></div></div>
+   <div id="xs-init-copy" aria-live="polite" class="xs-copy"></div>
+  </div>
+  <details><summary>eIF2B、eIF5B 和 eIF6 分别做什么？</summary>
+    <p><strong>eIF2B</strong> 帮 eIF2 释放 GDP，使它能重新结合 GTP，准备携带下一条起始 tRNA。<strong>eIF5B</strong> 促进 60S 与小亚基结合。<strong>eIF6</strong> 占据 60S 的亚基结合面时，能防止大、小亚基过早结合，须先释放才允许组装。</p>
+    <p>名称里都有 B 的两个因子很容易混。看它的搭档即可分辨，eIF2B 帮 eIF2 恢复工作，eIF5B 管大亚基加入。</p>
+  </details>
+</section>
+<section class="xs-section" aria-labelledby="xs-com-title">
+  <h2 id="xs-com-title">细菌和真核细胞的因子怎样对应？</h2>
+  <p class="xs-note">按任务比较。两者都沿 mRNA 的 5′ 到 3′ 方向读码，肽链都从 N 端向 C 端延长。</p>
+  <div class="xs-vs">
+   <div>比较项</div><div>细菌</div><div>真核胞质</div>
+   <div>核糖体</div><div>30S 与 50S 组成 70S</div><div>40S 与 60S 组成 80S</div>
+   <div>模板</div><div>常有多顺反子，转录和翻译可同时进行</div><div>通常为单顺反子，核内转录，胞质翻译</div>
+   <div>定起点</div><div>典型 SD 序列与 16S rRNA 互补配对</div><div>通常经 5′ 帽招募，从 5′ 端扫描，Kozak 环境影响选点</div>
+   <div>起始</div><div>IF2 帮 fMet-tRNA 直接到 P 位</div><div>eIF2 携带 Met-tRNAᵢ，起始 tRNA 在 P 位与 AUG 配对</div>
+   <div>进位</div><div>EF-Tu 递送，EF-Ts 助其换回 GTP</div><div>eEF1A 递送，eEF1B 促其交换核苷酸</div>
+   <div>成肽</div><div>50S 的 23S rRNA 构成催化中心的核心</div><div>哺乳动物 60S 的 28S rRNA 承担相应作用</div>
+   <div>移位</div><div>EF-G 促进移位</div><div>eEF2 促进移位</div>
+   <div>终止</div><div>RF1 认 UAA、UAG，RF2 认 UAA、UGA，RF3 促进解离</div><div>eRF1 识别全部三种终止密码子，eRF3 以 GTP 酶活性协助终止</div>
+  </div>
+</section>
+<section class="xs-section" aria-labelledby="xs-ins-title">
+  <h2 id="xs-ins-title">从一条肽链到成熟胰岛素</h2>
+  <p class="xs-note">人胰岛 β 细胞只需翻译一条前体。沿图中的蓝色 B 链和绿色 A 链，看看它们怎样在切开后仍连在一起。</p>
+  <div class="xs-steps" role="group" aria-label="胰岛素加工步骤" id="xs-ins-buttons">
+   <button type="button" aria-pressed="true">前胰岛素原</button><button type="button" aria-pressed="false">去信号肽</button><button type="button" aria-pressed="false">形成二硫键</button><button type="button" aria-pressed="false">释放 C 肽</button>
+  </div>
+  <div class="xs-demo">
+    <div class="xs-movie"><figure class="xs-plate" id="xs-ins-figure"></figure>
+    <div class="xs-transport"><button type="button" id="xs-ins-play" aria-pressed="false">连续播放</button><input id="xs-ins-range" type="range" min="0" step=".001" max="3" value="0" aria-label="胰岛素加工连续进度"><button type="button" id="xs-ins-again">回起点</button></div></div>
+    <div id="xs-ins-copy" aria-live="polite" class="xs-copy"></div>
+  </div>
+  <details><summary>110 个氨基酸残基，为什么最后只剩 51 个？</summary>
+    <p>人前胰岛素原共有 110 个残基，先去掉 24 个残基的信号肽，得到 86 个残基的胰岛素原。随后去掉 31 个残基的 C 肽和两端共 4 个碱性残基，留下 B 链的 30 个和 A 链的 21 个。</p>
+    <p>形成二硫键时，A7 与 B7、A20 与 B19 分别连接两条链，A6 与 A11 则在 A 链内部相连。图中仅表示连接关系，长度和空间位置按教学需要简化。</p>
+  </details>
+  <details><summary>其他蛋白质还会经历哪些加工和靶向运输？</summary>
+   <dl class="xs-more">
+    <dt>修剪与切割</dt><dd>部分蛋白去除起始 Met 或信号肽。某些酶原经特异切割后才有活性。阿片促黑皮质素原（POMC）在不同组织可被切成不同的活性多肽。</dd>
+    <dt>化学修饰</dt><dd>N 端乙酰化、侧链磷酸化、羟基化、糖基化等能改变蛋白质的性质。部分加工在肽链还未合成完时就开始。</dd>
+    <dt>折叠</dt><dd>分子伴侣帮助新生链避免错误聚集，伴侣蛋白可提供相对独立的折叠空间。蛋白二硫键异构酶帮助二硫键正确配对。肽基脯氨酰顺反异构酶加速脯氨酸前方肽键的顺反转换。</dd>
+    <dt>装配与定位</dt><dd>部分蛋白还需组装多个亚基、结合辅基或连接脂质。靶向信号决定去向，例如分泌蛋白的内质网信号肽、核蛋白的核定位信号。游离核糖体和附着于内质网的核糖体可以相互转换。</dd>
+   </dl>
+  </details>
+</section>
+<div class="xs-sources"><span>延伸阅读</span><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3165540/" target="_blank" rel="noopener noreferrer">扫描与起始选择</a><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11746136/" target="_blank" rel="noopener noreferrer">人 48S 复合物结构</a><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7810482/" target="_blank" rel="noopener noreferrer">胰岛素的合成与储存</a><a href="https://www.ncbi.nlm.nih.gov/books/NBK21111/" target="_blank" rel="noopener noreferrer">蛋白质加工</a></div>
+<script>
+(()=>{
+const host=document.getElementById('extra-study'),find=s=>host.querySelector(s);
+const black='#132e3c',muted='#486574',teal='#007d73',blue='#2c68ba',violet='#714db2',gold='#ad600f';
+const init=[
+ ['起始 tRNA 先跟小亚基会合','<strong>eIF2·GTP</strong> 结合携带甲硫氨酸的起始 tRNA，组成三元复合物。它与 40S 小亚基、eIF1、eIF1A、eIF3、eIF5 等组装成 <strong>43S 起始前复合物</strong>。','真核胞质起始用 Met，不加甲酰基。此时还没读到 mRNA。'],
+ ['通过 5′ 帽找到 mRNA 入口','<strong>eIF4F</strong> 包含三个核心成员。eIF4E 抓住 5′ 端的 m⁷G 帽，eIF4G 连接其他因子，eIF4A 利用 ATP 帮助打开 RNA 局部结构。eIF4G 还能与结合 poly(A) 尾的 PABP 相互作用。','组装 43S 与准备 mRNA 可以并行。eIF4G 和 eIF3 等协助两者会合。'],
+ ['小亚基沿 5′ 非翻译区扫描','43S 被招募到帽附近，和 mRNA 一起形成可扫描的 <strong>48S 复合物</strong>。它携带起始 tRNA 朝 3′ 端移动，检查经过 P 位的序列。','扫描时还没有固定读框。确定起始点之后，延长才按三个碱基一组前进。'],
+ ['AUG 与起始 tRNA 对上了','起始 tRNA 的反密码子在 <strong>P 位</strong>与 AUG 配对。合适的 Kozak 序列环境有助于稳定这一选择。eIF5 促进 eIF2 的 GTP 水解，确认起始位点后无机磷酸释放，eIF2·GDP 随后离开。','Kozak 指 AUG 周围的序列环境。它与细菌通过 SD 序列和 16S rRNA 配对的机制不同。'],
+ ['60S 大亚基加入','<strong>eIF5B·GTP</strong> 帮助起始 tRNA 就位，并促进 60S 与小亚基结合。大亚基加入后，eIF5B 水解 GTP，eIF5B 和 eIF1A 随后解离。','eIF5 促进 eIF2 水解 GTP，eIF5B 自身具有 GTP 酶活性，负责后面的亚基结合。'],
+ ['80S 起始复合物准备延长','带 Met 的起始 tRNA 留在 P 位。A 位对着下一个密码子 UUU，<strong>eEF1A·GTP</strong> 将把携带 Phe 的 tRNA 送到这里。','P 位已经有第一个氨基酸。只要第二个氨基酸进入 A 位，就能形成第一个肽键。']
+];
+const ins=[
+ ['N 端信号肽决定去向','从 N 端开始，依次是<strong>信号肽、B 区、连接区和 A 区</strong>。在经典共翻译途径中，信号识别颗粒（SRP）识别新生链的信号肽，把核糖体引到粗面内质网膜上的转位通道。','信号肽负责靶向。前胰岛素原还可在合成后进入内质网，图中只展示经典途径。'],
+ ['切掉信号肽，得到胰岛素原','肽链进入内质网腔后，信号肽酶切掉 N 端的信号肽。<strong>B 区、连接区和 A 区仍连成一条链</strong>，这条链叫胰岛素原。','信号肽与 C 肽作用不同。此处切掉了信号肽，连接 B、A 两区的 C 肽还保留着。'],
+ ['先折叠，再切除连接区','在内质网腔中，分子伴侣和蛋白二硫键异构酶等帮助胰岛素原折叠并形成<strong>三对二硫键</strong>。橙色线中，两条连接 A、B 两区，另一条在 A 区内部。','折叠正确的胰岛素原经高尔基体进入未成熟分泌颗粒。此刻 A、B 两区仍在同一条肽链上。'],
+ ['C 肽离开，两条链仍然相连','在分泌颗粒内，前激素转化酶和羧肽酶等加工连接区，产生<strong>成熟胰岛素与 C 肽</strong>。A、B 链间的两对二硫键仍然存在。','一分子胰岛素原产生一分子胰岛素和一分子 C 肽。二者随颗粒胞吐等摩尔分泌。']
+];
+const txt=(x,y,s,n=15,color=black,b=600)=>`<text x="${x}" y="${y}" fill="${color}" font-size="${n}" text-anchor="middle" dominant-baseline="central" font-weight="${b}">${s}</text>`;
+const rect=(x,y,w,h,r,f,s='none',b=1.5)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${f}" stroke="${s}" stroke-width="${b}"/>`;
+const path=(d,c,w=2,f='none')=>`<path d="${d}" fill="${f}" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
+const dot=(x,y,r,c,edge='none',n=1.3)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}" stroke="${edge}" stroke-width="${n}"/>`;
+const group=(x,y,body,name='')=>`<g transform="translate(${x} ${y})"><g class="${name}">${body}</g></g>`;
+const label=(x,y,w,s,c,f)=>rect(x-w/2,y-13,w,26,12,f,c,1)+txt(x,y,s,14,c,700);
+const svg=(w,h,body,aria)=>`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" role="img" aria-label="${aria}">${body}</svg>`;
+const clip=x=>Math.max(0,Math.min(1,x));
+const lerp=(x,y,u)=>x+(y-x)*u;
+const ease=(x,a,b)=>{const t=clip((x-a)/(b-a));return t*t*(3-2*t)};
+const dim=(op,v)=>`<g opacity="${op}">${v}</g>`;
+function start(t,w){
+ const take=ease(t,0,1),load=ease(t,1,1.77),scan=ease(t,1.68,2.73),confirm=ease(t,2.72,3.02),away=ease(t,2.78,3.29),meet=ease(t,3.31,4.03),late=ease(t,4.22,4.94);
+ const m=w/2,aug=w*.565,pitch=Math.min(76,w*.174),entry=Math.max(90,w*.25);
+ const x=lerp(lerp(w*.47,entry,load),aug,scan),y=lerp(200,303,load),d=Math.min(74,.192*w);
+ const low="M-93 6Q-101 -22 -73 -28Q-44 -48 -5 -29Q55 -32 74 -22Q100 -9 89 19Q83 49 39 47Q15 57 -12 47Q-48 56 -65 42Q-94 42 -93 6Z";
+ const high="M-104 -48Q-110 -98 -72 -125Q-50 -157 -11 -147Q31 -166 55 -138Q97 -136 102 -88Q120 -37 66 -37Q24 -34 -20 -39Q-89 -31 -104 -48Z";
+ const k=Math.min(1.18,w/341);
+ const shell=(shape,co,f,b=k,h=1)=>`<g transform="scale(${b} ${h})">${path(shape,co,1.6,f)}</g>`;
+ let s=rect(9,7,w-18,75,15,'#e8f1f5');
+ const bigX=lerp(w-57,x,meet),bigY=lerp(59,y-97,meet);
+ s+=group(bigX,bigY,shell(high,'#72b9b3','#c6ede6',lerp(.41,k,meet),lerp(.32,1,meet)).replace(')">',') translate(0 97)">')+txt(pitch*.91*meet,1,'60S',15,'#165d5b',700));
+ s+=group(x,y,shell(low,'#78a5ce','#dbeaf9')+txt(0,30,'40S',16,'#225591',700));
+ s+=path(`M25 303 H${w-18}`,'#508092',3.5);
+ for(let xx=43;xx<aug-25;xx+=11)s+=path(`M${xx} 299 v8`,'#508092',1.65);
+ s+=dot(25,303,9,'#7554b8','#fff',2)+txt(23,278,'5′ 帽',14,violet);
+ s+=rect(aug-23,288,46,30,7,'#007d73')+txt(aug,303,'AUG',15,'#fff',700);
+ s+=rect(aug+pitch-22,288,44,30,7,'#dbe6ef','#80aab8',1)+txt(aug+pitch,303,'UUU',15,black);
+ s+=txt(w-19,277,'3′',14,black)+txt(w-24,303,'AAA',14,muted,700);
+ const f4=lerp(376,356,take),pab=lerp(376,356,ease(t,.12,1));
+ s+=dim(take,path(`M28 ${f4-13} L25 313`,violet)+path(`M${w-29} ${pab-13} V312`,violet));
+ s+=label(36,f4,59,'eIF4F',violet,'#f5f0ff')+label(w-37,pab,62,'PABP',violet,'#f5f0ff');
+ const body=path('M-5 -68 V-51 Q-8 -48 -16 -54 C-35 -58 -34 -32 -16 -35 Q-6 -38 -6 -27 V-21 Q-22 -4 -6 -4 H6 Q22 -4 6 -21 V-27 Q6 -38 16 -35 C34 -32 35 -58 16 -54 Q8 -48 5 -51 V-68 Z',blue,1.8,'#f1f7ff')+path('M0 -68 V-82',blue,2.5)+label(0,-93,49,'Met',blue,'#fff')+path('M-10 -10v8 M0 -10v8 M10 -10v8',blue,2.2);
+ s+=group(x,y-14-(1-confirm)*load*6,body);
+ function factor(f,a,b,x2,y2,bw,name,co=violet,bg='#f5f0ff'){
+    s+=label(lerp(a,x2,f),lerp(b,y2,f),bw,name,co,bg);
+ }
+ factor(away,Math.max(51,x-d-13),y-82-56*ease(139-x,0,22),51,26,90,t<2.77?'eIF2 · GTP':'eIF2 · GDP');
+ factor(ease(t,2.91,3.42),x+d,y-57,w*.40,26,42,'eIF3',teal,'#e1f6ef');
+ factor(ease(t,2.85,3.25),x-d,y-40,w*.56,26,42,'eIF5');
+ factor(ease(t,2.63,2.98),x-d+6,y+26,43,60,44,'eIF1',teal,'#e1f6ef');
+ factor(late,x+d-3,y+26,120,60,55,'eIF1A',teal,'#e1f6ef');
+ factor(ease(t,3.15,3.65)-late,w-55,26,x-55,y-142,96,t<4.19?'eIF5B · GTP':'eIF5B · GDP');
+ s+=dim(late,txt(x-pitch,y-50,'E',16,muted)+txt(x,y-58,'P',15,blue)+txt(x+pitch,y-50,'A',16,teal));
+ s+=dim(ease(t,1.61,2)*(1-confirm),path(`M${w*.27} 130 H${w*.70} l-10 -7 m10 7 l-10 7`,teal,2.4));
+ const names=['43S 尚未结合 mRNA','从 5′ 帽招募 43S','48S 沿 5′ 非翻译区扫描','AUG 与起始 tRNA 配对','60S 加入','80S 已就位，A 位空出'];
+ const cur=Math.round(t);
+ s+=txt(m,386,names[cur],w<420?13:16,teal,700);
+ return svg(w,407,s,init[cur][0]);
+}
+function insulin(t,w){
+ const cut=ease(t,0,1),fold=ease(t,1,1.75),bridge=ease(t,1.70,2),release=ease(t,2,3),s=w<415,m=w/2;
+ const x=(a,b)=>lerp(a*w,b*w,fold),f=(a,b)=>lerp(a,b,fold),j=(v,a)=>lerp(v,a,release);
+ const L=x(lerp(.25,.11,cut),.224),R=x(lerp(.49,.39,cut),.72);
+ const p=x(lerp(.74,.706,cut),.224),q=x(.92,.72);
+ const up=f(182,147),low=f(182,221),xs=x(.62,.51),yc=j(f(182,93),79),startX=j(R,w*.753),startY=j(up,79),endX=j(p,w*.225),endY=j(low,79);
+ const i=Math.round(t),sigX=lerp(.085*w,22,cut),sigY=lerp(182,63,cut),sigEnd=lerp(.25*w,63,cut);
+ const seg=(d,c)=>path(d,c,12);
+ let val=txt(m,24,['前胰岛素原  ·  110 个残基','胰岛素原  ·  86 个残基','折叠后的胰岛素原','成熟胰岛素与 C 肽'][i],17,black);
+ const srpX=lerp(Math.max(52,w*.165),w-47,cut),srpY=lerp(118,53,cut);
+ val+=dim(1-ease(t,0,.24),path(`M${srpX} ${srpY+15} L${(sigX+sigEnd)/2} ${sigY-12}`,gold));
+ val+=seg(`M${sigX} ${sigY} H${sigEnd}`,gold)+label(srpX,srpY,62,'SRP',gold,'#fff4df');
+ val+=txt(lerp((sigX+sigEnd)/2,44,cut),sigY+lerp(28,-18,cut),'信号肽',13,gold);
+ val+=dim(cut,txt(srpX,83,'可再用',13,muted));
+ const c=`M${startX} ${startY} C${j(x(.52,.95),w*.69)} ${j(f(182,147),79)} ${j(x(.54,.92),w*.61)} ${yc} ${j(xs,m)} ${yc} S${j(x(.67,.091),w*.34)} ${j(f(182,93),79)} ${j(x(.69,.091),w*.31)} ${j(f(182,171),79)} Q${j(x(.71,.091),w*.27)} ${j(low,79)} ${endX} ${endY}`;
+ val+=seg(c,violet)+seg(`M${L} ${up} H${R}`,blue)+seg(`M${p} ${low} H${q}`,teal);
+ val+=txt(lerp((L+R)/2,L+14,fold),up+f(28,-23),release>.2?'B 链':'B 区',15,blue);
+ val+=txt(lerp((p+q)/2,p+14,fold),low+f(28,23),release>.2?'A 链':'A 区',15,teal);
+ val+=dim(1-ease(t,1.4,1.54),txt(j(xs,m),yc+f(28,0),'连接区',15,violet,700));
+ const back=lerp(0,1,ease(t,1.44,1.67));
+ val+=dim(back,rect(j(xs,m)-33,yc-13,66,26,12,'#f0eaff',violet,1)+txt(j(xs,m),yc,release>.2?'C 肽':'连接区',14,violet));
+ val+=dim(1-fold,txt(sigX-13,sigY,'N',14,black)+txt(q+13,low,'C',14,black));
+ const arcX1=w*.39,arcX2=w*.62;
+ for(const z of [arcX1,arcX2]){
+   const y0=lerp(up,low,bridge*.5),y1=lerp(low,up,bridge*.5);
+   val+=dim(bridge,path(`M${z} ${up} V${y0} M${z} ${low} V${y1}`,gold,3)+dot(z,up,5,'#ffc568','#995213')+dot(z,low,5,'#ffc568','#995213')+rect(z-18,172,36,23,8,'#fff2dc')+txt(z,183,'S–S',14,gold));
+ }
+ const a=arcX1-w*.038,b=arcX1+w*.105;
+ val+=dim(bridge,path(`M${a} ${low+3} V246 Q${a} 258 ${a+15} 258 H${b-15} Q${b} 258 ${b} 246 V${low+3}`,gold,3)+dot(a,low,5,'#ffc568','#995213')+dot(b,low,5,'#ffc568','#995213')+rect((a+b)/2-18,247,36,23,8,'#fff2dc')+txt((a+b)/2,258,'S–S',14,gold));
+ val+=txt(m,300,['SRP 识别信号肽，靶向粗面内质网','内质网腔 · 信号肽被切下后降解','内质网腔 · 三对二硫键形成','分泌颗粒 · 胰岛素与 C 肽共同分泌'][i],s?14:16,teal);
+ return svg(w,326,val,ins[i][0]);
+}
+function bind(id,list,draw){
+ const figure=find('#xs-'+id+'-figure'),copy=find('#xs-'+id+'-copy'),buttons=[...find('#xs-'+id+'-buttons').querySelectorAll('button')];
+ const play=find('#xs-'+id+'-play'),range=find('#xs-'+id+'-range'),again=find('#xs-'+id+'-again'),last=list.length-1;
+ let position=0,target=0,auto=false,frame=0,stamp=0,width=0,current=-1,mode='stop';
+ const scratch=document.createElement('template');
+ function paint(){
+   const stage=Math.round(position);
+   if(current!==stage){
+    current=stage;
+    buttons.forEach((btn,k)=>btn.setAttribute('aria-pressed',String(k===stage)));
+    const [title,body,foot]=list[stage];
+    copy.innerHTML=`<div class="xs-arrive"><h3>${title}</h3><p>${body}</p><div class="xs-foot">${foot}</div></div>`;
+   }
+   range.value=String(position);range.setAttribute('aria-valuetext',list[stage][0]);
+   const markup=draw(position,width||540);
+   if(!figure.firstElementChild)figure.innerHTML=markup;
+   else {
+    scratch.innerHTML=markup;
+    const fresh=scratch.content.querySelectorAll('*'),live=figure.querySelectorAll('*');
+    if(fresh.length!==live.length)figure.innerHTML=markup;
+    else for(let k=0;k<fresh.length;k++){
+      const src=fresh[k],dst=live[k];
+      if(src.tagName==='text'&&src.textContent!==dst.textContent)dst.textContent=src.textContent;
+      for(const attr of src.attributes)if(dst.getAttribute(attr.name)!==attr.value)dst.setAttribute(attr.name,attr.value);
+    }
+   }
+ }
+ function pause(){
+  cancelAnimationFrame(frame);frame=0;stamp=0;mode='stop';auto=false;
+  play.textContent=position>=last-.0001?'重新播放':position>0?'继续播放':'连续播放';
+  play.setAttribute('aria-pressed','false');
+ }
+ function tick(now){
+   const delta=stamp?Math.min(80,now-stamp):0;
+   stamp=now;
+   const speed=mode==='rewind'?720:auto?4200:1550;
+   const move=delta/speed;
+   position+=Math.sign(target-position)*Math.min(Math.abs(target-position),move);
+   paint();
+   if(Math.abs(target-position)<.00001){
+    if(mode==='rewind'&&auto){mode='play';target=last;stamp=0}
+    else{pause();return}
+   }
+   frame=requestAnimationFrame(tick);
+ }
+ function run(goal,cycling=false,rewind=false){
+   pause();target=goal;auto=cycling;mode=rewind?'rewind':'play';
+   play.textContent='暂停';play.setAttribute('aria-pressed','true');
+   frame=requestAnimationFrame(tick);
+ }
+ play.addEventListener('click',()=>{
+  if(frame)pause();
+  else if(position>=last-.0001)run(0,true,true);
+  else run(last,true);
+ });
+ again.addEventListener('click',()=>run(0,false,true));
+ range.addEventListener('input',()=>{position=Number(range.value);pause();paint()});
+ buttons.forEach((btn,k)=>btn.addEventListener('click',()=>run(k)));
+ function resize(){
+  const next=Math.floor(figure.getBoundingClientRect().width);
+  if(!next&&frame)pause();
+  if(next>0&&width!==Math.max(304,next)){width=Math.max(304,next);paint()}
+ }
+ resize();if(!width)paint();
+ if('ResizeObserver' in window)new ResizeObserver(resize).observe(figure);
+ else window.addEventListener('resize',resize);
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});
+}
+bind('init',init,start);
+bind('ins',ins,insulin);
+})();
+</script>
+</div>
+</section>
+<section id="quiz" class="section" hidden><div class="headline"><h1>随堂自测</h1><span class="eyebrow" id="qmark"></span></div><div id="qarea" class="question"></div></section>
+</main>
+<div id="paper"></div><footer class="wrap"><button class="ctl" id="allPrint" style="margin-bottom:18px">打印双栏对照讲义（12 页）</button><details><summary>提纲范围、示意图说明与参考资料</summary><p>按《医学遗传与胚胎发育教学大纲整理》10501、10502、10503、10505、10506 编排，另选 10508、10509 中的医学例子。左侧为典型细菌 SD 依赖起始，右侧为哺乳动物胞质中的帽依赖起始。两边按功能事件对齐，不代表实际耗时相同。为便于对照，图中显示主要因子、底物和能量去向。上方是游离因子，底部为反应物和产物。追踪选项中并列的是两边可对照的角色，功能不一定完全相同。ATP 池不代表扫描或回收的固定耗量。分子大小与运动速度为教学示意，省略杂合态和部分构象变化。图中编号表示三条不同的 tRNA，① 最初装载 Met，细菌中会被进一步甲酰化。</p>
+<p>阅读时留意两处简化。SD 位于起始密码子上游，距离因 mRNA 而异。终止密码子的识别及肽链释放本身不要求 RF1 或 RF2 水解 GTP，RF3 的周转和之后的回收另计。</p>
+<a href="https://www.ncbi.nlm.nih.gov/books/NBK586875/" target="_blank" rel="noopener">真核翻译全过程</a><a href="https://pubmed.ncbi.nlm.nih.gov/29735640/" target="_blank" rel="noopener">真核终止和回收</a><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6120702/" target="_blank" rel="noopener">细菌翻译全过程</a><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4542688/" target="_blank" rel="noopener">氨酰化与校对</a><a href="https://www.ncbi.nlm.nih.gov/gene/947779" target="_blank" rel="noopener">起始 tRNA 甲酰化</a><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7568582/" target="_blank" rel="noopener">EF-Tu 再利用</a><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5995542/" target="_blank" rel="noopener">释放因子</a><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9067457/" target="_blank" rel="noopener">核糖体回收</a><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5008061/" target="_blank" rel="noopener">翻译抑制机制</a></details></footer>
+<dialog id="dlg" aria-labelledby="dlgTitle"><div class="by"><h2 id="dlgTitle">目录</h2><button class="close" id="close" aria-label="关闭">×</button></div><div class="well" id="modalbody"></div></dialog>
+<script>
+(()=>{'use strict';
+const factors=[
+  {
+    "id":"aaRS",
+    "stage":"活化",
+    "name":"氨基酰-tRNA 合成酶",
+    "job":"先选对氨基酸，用 ATP 生成氨基酰-AMP，再把氨基酸接到匹配的 tRNA 的 3′-CCA 末端。部分合成酶还能水解错配产物，完成校对。",
+    "pitfall":"氨基酸和 tRNA 之间形成酯键，两个氨基酸之间才形成肽键。",
+    "energy":"1 ATP → AMP + PPᵢ，含 PPᵢ 水解共计 2 个高能磷酸键"
+  },
+  {
+    "id":"FMT",
+    "stage":"活化",
+    "name":"甲硫氨酰-tRNA 甲酰转移酶",
+    "job":"甲硫氨酸先接到起始 tRNA 上。FMT 再把 10-甲酰四氢叶酸提供的甲酰基接到它的氨基上，得到 fMet-tRNA。",
+    "pitfall":"同样是 Met，装到延长用的 tRNA 上时，通常不加甲酰基。",
+    "energy":"转移甲酰基时不直接消耗 ATP 或 GTP"
+  },
+  {
+    "id":"IF1",
+    "stage":"起始",
+    "name":"起始因子 1",
+    "job":"暂时占住 30S 小亚基的 A 位，让延长用的 tRNA 暂时进不来。它与 IF2、IF3 配合，帮助起始 tRNA 正确进入 P 位。",
+    "pitfall":"IF1 占 A 位，起始 tRNA 进 P 位。",
+    "energy":"不消耗 GTP"
+  },
+  {
+    "id":"IF2",
+    "stage":"起始",
+    "name":"起始因子 2",
+    "job":"结合 GTP，识别带有 fMet 的起始 tRNA，帮助它在 P 位就位。50S 加入后，IF2 水解 GTP 并离开，核糖体可以开始延长。",
+    "pitfall":"IF2 招募第一条 tRNA，后续的氨基酰-tRNA 由 EF-Tu 递送。",
+    "energy":"每次起始水解 1 GTP"
+  },
+  {
+    "id":"IF3",
+    "stage":"起始",
+    "name":"起始因子 3",
+    "job":"结合 30S 小亚基，防止 50S 过早加入。它还帮助小亚基选择正确的起始密码子与起始 tRNA，降低从错误位置开始读码的概率。",
+    "pitfall":"回收时，IF3 主要防止亚基重新结合，拆开 70S 主要靠 RRF 和 EF-G。",
+    "energy":"不消耗 GTP"
+  },
+  {
+    "id":"16S rRNA",
+    "stage":"起始",
+    "name":"30S 小亚基的核糖体 RNA",
+    "job":"在典型的细菌 mRNA 上，16S rRNA 的 3′ 端与 AUG 上游的 SD 序列配对，使 AUG 对准 P 位。延长时它还参与核对密码子与反密码子。",
+    "pitfall":"与 SD 配对的是 16S rRNA，与 AUG 配对的是起始 tRNA 的反密码子。",
+    "energy":"配对本身不消耗 GTP"
+  },
+  {
+    "id":"EF-Tu",
+    "stage":"延长",
+    "name":"延长因子 Tu",
+    "job":"与 GTP、氨基酰-tRNA 组成三元复合物，把新 tRNA 送到 A 位。正确配对促使 EF-Tu 水解 GTP 并离开，tRNA 随后完全就位。",
+    "pitfall":"EF-Tu 负责递送，给 tRNA 装上正确氨基酸的是 aaRS。",
+    "energy":"每次正常进位水解 1 GTP"
+  },
+  {
+    "id":"EF-Ts",
+    "stage":"延长",
+    "name":"延长因子 Ts",
+    "job":"促使 EF-Tu 释放已经结合的 GDP。空出来的结合位点可以重新结合一分子 GTP，EF-Tu 就能再递送下一条氨基酰-tRNA。",
+    "pitfall":"EF-Ts 促进核苷酸交换，不会把原来的 GDP 直接磷酸化成 GTP。",
+    "energy":"促进 GDP 与 GTP 交换，自身不水解 GTP"
+  },
+  {
+    "id":"23S rRNA",
+    "stage":"延长",
+    "name":"50S 大亚基的核糖体 RNA",
+    "job":"构成肽酰转移酶中心的催化核心。A 位氨基酸的游离氨基进攻 P 位肽酰-tRNA 的酯键羰基，形成肽键，整条肽链转到 A 位。",
+    "pitfall":"成肽后，旧 tRNA 已空载，新 tRNA 还在 A 位，下一步才完成移位。",
+    "energy":"利用原有酯键储存的能量，无需额外水解 ATP 或 GTP"
+  },
+  {
+    "id":"EF-G",
+    "stage":"延长",
+    "name":"延长因子 G（转位酶）",
+    "job":"推动核糖体沿 mRNA 向 3′ 端前进一个密码子。带肽链的 tRNA 从 A 位到 P 位，空载的 tRNA 从 P 位到 E 位，A 位空出。",
+    "pitfall":"若画面固定核糖体，就会看到 mRNA 与配对的 tRNA 一起向左移一格。",
+    "energy":"每次移位水解 1 GTP，回收时另行水解 GTP"
+  },
+  {
+    "id":"RF1",
+    "stage":"终止",
+    "name":"释放因子 1",
+    "job":"识别 A 位的 UAA 或 UAG。它帮助核糖体用水切断 P 位肽链与 tRNA 之间的酯键，整条新生肽链随即释放。",
+    "pitfall":"UAG 由 RF1 识别，UAA 则可由 RF1 或 RF2 识别。",
+    "energy":"识别与肽链释放均无需 RF1 水解 GTP"
+  },
+  {
+    "id":"RF2",
+    "stage":"终止",
+    "name":"释放因子 2",
+    "job":"识别 A 位的 UAA 或 UGA。它与 RF1 的作用原理相同，促使水分子参与反应，让新生肽链从 P 位 tRNA 上脱离。",
+    "pitfall":"UGA 由 RF2 识别，停止翻译时已形成的肽键全部保留。",
+    "energy":"识别与肽链释放均无需 RF2 水解 GTP"
+  },
+  {
+    "id":"RF3",
+    "stage":"终止",
+    "name":"释放因子 3",
+    "job":"肽链释放后，结合 GTP 的 RF3 促进 RF1 或 RF2 离开核糖体，供下次使用。RF3 在自身的工作循环中会水解 GTP。",
+    "pitfall":"RF3 不负责读终止密码子，也不负责切断肽链与 tRNA 的酯键。",
+    "energy":"RF3 自身循环涉及 GTP 水解"
+  },
+  {
+    "id":"RRF",
+    "stage":"回收",
+    "name":"核糖体回收因子",
+    "job":"肽链释放后，RRF 与 EF-G 合作，使 70S 核糖体分成 30S 和 50S。IF3 随后结合小亚基，防止两者过早重新组装。",
+    "pitfall":"RF1、RF2 让肽链脱离 tRNA，RRF 则帮助拆开用完的核糖体。",
+    "energy":"由协同工作的 EF-G 水解 GTP，RRF 自身不水解 GTP"
+  }
+]
+,questions=[
+  {
+    "section": "遗传密码",
+    "q": "UUU 和 UUC 都编码苯丙氨酸，同一种 tRNA 又能识别这两个密码子。这两件事分别体现了什么？",
+    "opts": ["摆动性、简并性", "简并性、摆动性", "简并性、非重叠性", "通用性、简并性"],
+    "answer": 1,
+    "why": "简并性描述多个密码子对应同一种氨基酸。摆动配对解释一条 tRNA 怎样读懂多个密码子。"
+  },
+  {
+    "section": "摆动配对",
+    "q": "一条 tRNA 的反密码子写成 5′-IAU-3′。按经典摆动规则，它能识别哪组 mRNA 密码子？各选项均按 5′→3′ 书写。",
+    "opts": ["UAU、UAC、UAA", "AAU、CAU、UAU", "AUA、AUC、AUG", "AUU、AUC、AUA"],
+    "answer": 3,
+    "why": "先把反密码子倒过来写成 3′-UAI-5′，对面就是 5′-AU□-3′。次黄嘌呤核苷 I 可与 U、C、A 配对。"
+  },
+  {
+    "section": "氨基酸活化",
+    "q": "氨基酰-tRNA 合成酶已完成氨基酸的活化，但还没把它转给 tRNA。此时酶上有什么，同时释放了什么？",
+    "opts": ["氨基酰-ADP，释放 Pi", "氨基酰-tRNA，释放 AMP", "氨基酰-AMP，释放 PPi", "氨基酰-GMP，释放 PPi"],
+    "answer": 2,
+    "why": "第一步生成酶结合的氨基酰-AMP，释放焦磷酸 PPi。第二步转给 tRNA 时才释放 AMP。"
+  },
+  {
+    "section": "氨酰化",
+    "q": "氨基酸装到 tRNA 上时，最终形成的共价连接位于哪里？",
+    "opts": ["氨基酸的羧基与 3′-CCA 末端腺苷的核糖羟基之间", "氨基酸的氨基与 3′-CCA 末端腺苷的核糖羟基之间", "氨基酸的羧基与反密码子环的碱基之间", "氨基酸的氨基与 tRNA 的 5′ 端磷酸基之间"],
+    "answer": 0,
+    "why": "氨基酸的羧基与末端腺苷的核糖羟基形成酯键。这让普通延长用氨基酸的 α-氨基可以参与下一次成肽。"
+  },
+  {
+    "section": "起始定位",
+    "q": "细菌 mRNA 上的 SD 序列先与哪部分配对，帮助起始 AUG 对准 P 位？",
+    "opts": ["50S 中的 23S rRNA", "起始 tRNA 的反密码子", "30S 中的 16S rRNA 的 5′ 端", "30S 中的 16S rRNA 的 3′ 端附近"],
+    "answer": 3,
+    "why": "SD 序列与 16S rRNA 近 3′ 端的反 SD 序列互补。起始 tRNA 的反密码子随后与 AUG 配对。"
+  },
+  {
+    "section": "起始因子",
+    "q": "起始时，哪个因子暂时占据 30S 的 A 位，哪个因子帮助防止 50S 过早结合？",
+    "opts": ["IF3、IF1", "IF1、IF3", "IF2、IF3", "IF1、IF2"],
+    "answer": 1,
+    "why": "IF1 暂占 A 位，IF3 帮助保持亚基分离并检查起始复合物。IF2 负责协助起始 tRNA 就位。"
+  },
+  {
+    "section": "起始因子",
+    "q": "大肠杆菌翻译 5′-AUG-UUU-GGU-UAA-3′。哪个组合能正确描述第一条 tRNA 如何就位？",
+    "opts": ["IF2·GTP 协助 fMet-tRNA 进入 P 位", "EF-Tu·GTP 协助 fMet-tRNA 进入 A 位", "IF2·GTP 协助 Phe-tRNA 进入 P 位", "IF3·GTP 协助 Met-tRNA 进入 A 位"],
+    "answer": 0,
+    "why": "起始 tRNA 直接在 P 位与 AUG 配对。这样 A 位正好留给识别 UUU 的 Phe-tRNA。"
+  },
+  {
+    "section": "进位",
+    "q": "70S 起始复合物已形成，P 位对着 AUG，A 位对着 UUU。第一轮延长时，谁把哪条 tRNA 送到 A 位？",
+    "opts": ["IF2·GTP 送入 Phe-tRNA", "EF-G·GTP 送入 Gly-tRNA", "EF-Tu·GTP 送入 Phe-tRNA", "EF-Ts·GTP 送入 fMet-tRNA"],
+    "answer": 2,
+    "why": "UUU 编码 Phe。EF-Tu 与 GTP、氨基酰-tRNA 组成三元复合物，将新的 tRNA 送到 A 位。"
+  },
+  {
+    "section": "延长因子",
+    "q": "EF-Tu 完成一次运送后以结合 GDP 的形式离开。EF-Ts 怎样帮助它再次工作？",
+    "opts": ["把仍结合在 EF-Tu 上的 GDP 直接磷酸化", "替 EF-Tu 水解下一分子 GTP", "促进 GDP 离开，使 EF-Tu 能重新结合 GTP", "替代 EF-Tu 识别下一组密码子"],
+    "answer": 2,
+    "why": "EF-Ts 是核苷酸交换因子。旧的 GDP 离开后，EF-Tu 才能结合游离的 GTP。"
+  },
+  {
+    "section": "成肽",
+    "q": "① 在 P 位带着 fMet，② 在 A 位带着 Phe。第一个肽键刚形成、移位尚未完成，二肽挂在哪儿？",
+    "opts": ["P 位的 ① 上", "P 位的 ② 上", "A 位的 ① 上", "A 位的 ② 上"],
+    "answer": 3,
+    "why": "Phe 与 ② 之间的酯键仍然保留。fMet 从 ① 转到 Phe 上，所以二肽先挂在 A 位的 ② 上。"
+  },
+  {
+    "section": "成肽",
+    "q": "第二轮成肽时，P 位带着 fMet-Phe，A 位带着 Gly。哪一项准确描述新肽键的形成？",
+    "opts": ["Gly 的 α-氨基进攻 Phe 与 tRNA 相连的酯键羰基", "Phe 的 α-氨基进攻 Gly 与 tRNA 相连的酯键羰基", "Gly 的羧基与 fMet 的甲酰基相连", "水先释放游离二肽，再由 ATP 把 Gly 接上"],
+    "answer": 0,
+    "why": "50S 的 23S rRNA 构成催化中心的核心。新肽键连起 Phe 和 Gly，肽链由 N 端向 C 端延伸。"
+  },
+  {
+    "section": "移位",
+    "q": "模板为 5′-AUG-UUU-GGU-UAA-3′。EF-G 促进第一次移位完成后，P 位和 A 位分别对着什么密码子？",
+    "opts": ["AUG、UUU", "UUU、GGU", "GGU、UAA", "GGU、UUU"],
+    "answer": 1,
+    "why": "核糖体沿 mRNA 的 5′→3′ 方向前进三个核苷酸。带二肽的 tRNA 仍配对 UUU，一起从 A 位移到 P 位。"
+  },
+  {
+    "section": "能量计算",
+    "q": "三条 tRNA 已全部装好氨基酸，70S 起始复合物也已形成。合成 fMet-Phe-Gly，直到 UAA 首次到达 A 位，两轮正常延长共水解几分子 GTP？",
+    "opts": ["1", "2", "3", "4"],
+    "answer": 3,
+    "why": "每轮 EF-Tu 进位和 EF-G 移位各用 1 个 GTP，成肽无需额外水解 GTP。两轮共 4 个，题目未计起始及终止。"
+  },
+  {
+    "section": "能量计算",
+    "q": "从一个游离氨基酸开始，计入它的活化、进位、成肽和移位。完成这一轮标准延长，相当于消耗几个高能磷酸键？",
+    "opts": ["4 个", "3 个", "2 个", "5 个"],
+    "answer": 0,
+    "why": "ATP 变为 AMP，随后 PPi 水解，共计 2 个高能磷酸键当量。进位和移位各用 1 个 GTP，合计 4 个当量。"
+  },
+  {
+    "section": "终止",
+    "q": "若把细菌模板末端的 UAA 改为 UGA，在标准遗传密码下，能直接识别这个终止密码子的释放因子有何变化？",
+    "opts": ["由 RF1 或 RF2 变为仅 RF1", "由 RF1 或 RF2 变为仅 RF2", "由仅 RF1 变为仅 RF3", "由仅 RF2 变为 RF1 或 RF2"],
+    "answer": 1,
+    "why": "RF1 识别 UAA、UAG，RF2 识别 UAA、UGA。两者都能识别 UAA，RF3 协助释放因子解离。"
+  },
+  {
+    "section": "终止",
+    "q": "UAA 到达 A 位时，三肽 fMet-Phe-Gly 仍挂在 P 位的 ③ 上。释放三肽时，水解的是哪条键？",
+    "opts": ["fMet 与 Phe 之间的肽键", "Phe 与 Gly 之间的肽键", "Gly 与 ③ 之间的酯键", "③ 内部连接相邻核苷酸的磷酸二酯键"],
+    "answer": 2,
+    "why": "释放因子促进水解肽链 C 端与 tRNA 之间的酯键。两个已形成的肽键都保留，释放出完整三肽。"
+  },
+  {
+    "section": "核糖体回收",
+    "q": "细菌新生肽链已经释放。接下来，哪组因子的作用配对正确？",
+    "opts": ["RF3 协助 RF1 或 RF2 解离，RRF 与 EF-G 促进核糖体拆分", "RF3 识别 UAA，RRF 将 Gly 转给下一条 tRNA", "EF-Ts 拆分核糖体，RF1 使 EF-Tu 再生", "IF2 拆分核糖体，EF-G 识别终止密码子"],
+    "answer": 0,
+    "why": "先区分回收对象。RF3 协助释放因子离开，RRF 与 EF-G 参与核糖体回收，IF3 帮助保持亚基分离。"
+  },
+  {
+    "section": "多核糖体",
+    "q": "多个核糖体正在同一条 mRNA 上翻译同一个开放阅读框。都还没到终止密码子，哪一个通常带着最长的新生肽链？",
+    "opts": ["离起始密码子最近的核糖体", "最后一个结合 mRNA 的核糖体", "沿读码方向最接近终止密码子的核糖体", "所有核糖体共同抓住同一条等长肽链"],
+    "answer": 2,
+    "why": "各核糖体独立合成自己的肽链。沿 5′→3′ 方向走得越远，已经读过的密码子越多，肽链通常越长。"
+  },
+  {
+    "section": "真核翻译",
+    "q": "在典型的真核细胞质帽依赖性翻译中，哪个组合正确？",
+    "opts": ["30S 识别 SD 序列，首个氨基酸是 Met", "40S 起始复合物扫描 mRNA，首个氨基酸是 Met", "40S 识别 SD 序列，首个氨基酸是 fMet", "60S 先扫描 mRNA，首个氨基酸是 fMet"],
+    "answer": 1,
+    "why": "含 40S 的复合物从 5′ 帽附近开始扫描，识别合适序列环境中的 AUG。起始 tRNA 携带 Met，随后 60S 加入形成 80S。"
+  },
+  {
+    "section": "蛋白质加工",
+    "q": "胰岛 β 细胞合成胰岛素时，哪项处理直接把胰岛素原转变为成熟胰岛素？",
+    "opts": ["从前胰岛素原上切除信号肽", "将起始 Met 甲酰化", "水解连接 A 链和 B 链的二硫键", "切除 C 肽并保留连接 A 链与 B 链的二硫键"],
+    "answer": 3,
+    "why": "去掉信号肽后得到胰岛素原。分泌颗粒内进一步切除 C 肽，成熟胰岛素的 A、B 两条链仍由二硫键连接。"
+  }
+]
+;
+const chapters=['读懂图示','氨基酸活化','翻译起始','肽链延长','终止与回收','多核糖体'];
+const first=[0,3,6,10,18,23];
+const lessons=[
+['从 mRNA 到一条肽链','先看核糖体里的 E、P、A 三个位点。图中是第二轮成肽后的瞬间，整条肽链只挂在右侧的 ③ 上。','读图时先看下端。tRNA 下端的反密码子认准 mRNA 上的三个字母，上端的 3′-CCA 连着氨基酸。核糖体沿 mRNA 的 <b>5′ → 3′</b> 方向读取信息，肽链从 <b>N 端向 C 端</b> 延长。','下端对准密码子，上端抓住氨基酸。蓝色 ①、橙色 ②、绿色 ③ 分别是起始 tRNA、苯丙氨酸 tRNA 和甘氨酸 tRNA。下方各步可直接跳转，点讲解里的分子名称可查作用。','16S rRNA|23S rRNA','总览 · 暂不计能量','图中 ② 还在 P 位，手里有东西吗？','没有。它刚把二肽转交给 ③，成了空载 tRNA。'],
+['每三个碱基读一次','把这条 mRNA 从 AUG 开始，连续分成四组。前三组给出三种氨基酸，最后一组发出停止信号。','标准遗传密码有 64 个密码子，61 个指定氨基酸，UAA、UAG、UGA 是终止密码子。这里用细菌常见的 AUG 起始，首个残基为 fMet。<b>UAA 不会给三肽再加一个残基。</b>','同一个 AUG 出现在编码区内部时通常指定普通 Met。真正的起点还要靠上下文和起始复合物来确定。','16S rRNA','读码示意','把 UUU 换成 UUC，第二个残基会变吗？','不会。UUU 和 UUC 都编码 Phe，这就是简并性。在下方“读码练习”里可试着换碱基。'],
+['tRNA 的两端各管什么？','上端载着氨基酸，下端用反密码子认密码子。两端分工让核酸的序列能决定蛋白质的序列。','看右侧的配对。mRNA 以 5′ → 3′ 写出时，与它相对的反密码子要按 3′ → 5′ 读。<b>密码子的第 3 位</b>对应<b>反密码子的第 1 位（5′ 端）</b>，这个位置常允许摆动配对。','用能认 UUU、UUC 的一种苯丙氨酸 tRNA 举例。G 可与 U 摆动配对，也可与 C 常规配对。','aaRS|16S rRNA','配对示意','假如 tRNA 一开始装错了氨基酸呢？','核糖体主要核对密码子和反密码子。因此，装载环节的特异识别和校对特别重要。'],
+['先让氨基酸活化','先看第一条 tRNA 的准备工作。甲硫氨酰-tRNA 合成酶选中 Met，让它和 ATP 反应。','在 Mg²⁺ 参与下，酶先把 Met 变成酶结合的 <b>Met–AMP</b>，释放焦磷酸 PPᵢ。PPᵢ 再水解为两个无机磷酸。此时 Met 尚未连到 tRNA 上。','氨基酰-tRNA 合成酶（aaRS）既要认对氨基酸，也要认对 tRNA。很多合成酶还有编辑功能，能清除误活化或误装载的产物。','aaRS','1 ATP → AMP + PPᵢ','为什么 1 个 ATP 按 2 个高能磷酸键当量算？','ATP 裂解到 AMP 并释放 PPᵢ，随后 PPᵢ 又被水解。全过程相当于用了 2 个高能磷酸键。'],
+['把 Met 接到 tRNA 上','合成酶把活化的 Met 转交给 ①，AMP 离开。现在 ① 有了一个牢牢连在上端的氨基酸。','连接位置在 tRNA <b>3′-CCA 末端的 A76</b>。氨基酸的羧基与核糖羟基形成酯键。不同合成酶可先接到 2′ 或 3′ 羟基，成肽时使用 3′ 酯。','活化与装载是同一次氨酰化的两个化学步骤。以后成肽时会用到这根酯键中储存的能量。','aaRS','沿用上一步的 ATP','氨基酸和 tRNA 之间是肽键吗？','是酯键。氨基酸残基之间的连接才是这里说的肽键。'],
+['首个 Met 多了一步','细菌起始用的 ① 先装上 Met，随后 FMT 把甲酰基加到 Met 的 α-氨基上，得到 fMet。','甲酰基由 10-甲酰四氢叶酸提供。起始 tRNA 和延长用的 Met-tRNA 有不同的结构和用途。<b>能作为起始底物的是这里的 fMet-tRNA。</b>','②、③ 分别由对应合成酶装上 Phe（苯丙氨酸）、Gly（甘氨酸）。三条 tRNA 的装载可以并行发生，图中合并展示。','FMT|aaRS','3 条 tRNA 装载共用 3 ATP','为什么不用游离 fMet 直接装上去？','这条典型细菌途径先生成 Met-起始 tRNA，再由 FMT 识别这个底物完成甲酰化。'],
+['两个起始因子先把关','IF3 结合 30S，避免 50S 过早加入。IF1 暂时占住 A 位，帮助起始 tRNA 选对位置。','30S 小亚基含 <b>16S rRNA</b>，主要负责解码。50S 大亚基含 <b>23S、5S rRNA</b>，提供成肽中心。起始还需要 mRNA、起始 tRNA、IF2、GTP 和适当的 Mg²⁺、K⁺ 环境。','这里按功能分步展示。实际装配可有多种先后顺序。IF1 辅助 IF3 等因子，IF3 还参与检查起始位点与 tRNA。','IF3|IF1','IF1、IF3 均不水解 GTP','为什么 30S 和 50S 合起来叫 70S？','S 是沉降系数的单位，受形状、质量和摩擦阻力影响。两个亚基结合后的沉降系数不能简单相加。'],
+['把 AUG 对准 P 位','mRNA 上游有一段富含嘌呤的 SD 序列。它与 30S 中 16S rRNA 的 3′ 端互补，帮助起始密码子就位。','图中选用常见的 <b>Shine–Dalgarno（SD）依赖型</b>定位。SD 与 AUG 之间的间隔把 AUG 摆在合适位置。SD 属于核糖体结合区域，不参与本例氨基酸编码。','并非所有细菌 mRNA 都有典型 SD 序列。图中额外画出了上游片段，间距经过压缩。','16S rRNA|IF3|IF1','依靠碱基配对定位','SD 和 AUG 各找谁配对？','SD 找 16S rRNA 末端，AUG 找起始 tRNA 的反密码子。两处配对的作用不同。'],
+['IF2 带着 ① 进入 P 位','结合 GTP 的 IF2 招募 fMet-tRNA。① 的反密码子与 AUG 配对，组成 30S 起始复合物。','起始 tRNA 直接占据 <b>P 位</b>。这就给 A 位留下空间，供稍后的第二条 tRNA 进入。此时只有 30S 参与解码，50S 还没有完成结合。','认准三个分工。IF1 暂时占 A，IF2 招募 ①，IF3 防止过早组装并帮助校验。','IF2|IF1|IF3','IF2 结合 GTP，尚待水解','反密码子按 5′ → 3′ 怎么写？','AUG 与 3′-UAC-5′ 反向互补，所以把反密码子按 5′ → 3′ 写成 CAU。'],
+['50S 加入，70S 就绪','起始位点选对后，50S 与 30S 会合。IF2 水解 GTP，各起始因子陆续离开。','成熟的 <b>70S 起始复合物</b> 包含核糖体、mRNA 和位于 P 位的 fMet-tRNA。第一个氨基酸已经在位，A 位正对 UUU，可以开始延长。','图中把多个亚基结合和因子离开的中间状态合在一起。此时还没有肽键。','IF2|IF3|IF1','起始 · IF2 水解 1 GTP','第二条 tRNA 还能由 IF2 送来吗？','接下来由 EF-Tu 运送延长用的氨基酰-tRNA，目的地变为 A 位。'],
+['进位前，② 先试配','EF-Tu、GTP 和 Phe-tRNA 组成三元复合物，把 ② 送到 A 位检查 UUU。','此时 ② 的反密码子端先接触解码中心，载着 Phe 的另一端仍受 EF-Tu 约束。<b>认对密码子后才会完全就位。</b>','EF-Tu 负责递送。给 ② 装 Phe 的是氨基酰-tRNA 合成酶，两者不要混淆。','EF-Tu|16S rRNA','EF-Tu 携带 GTP','如果反密码子不匹配呢？','错误底物大多在筛选或随后校对时被排除，下一条 tRNA 可以再来尝试。'],
+['进位完成，Phe 到位','配对正确后，EF-Tu 水解 GTP 并离开。② 的上端进入成肽中心，Phe 与 fMet 靠近。','现在 P 位的 ① 抓着 fMet，A 位的 ② 抓着 Phe。<b>两根酯键都还在，两个氨基酸之间没有肽键。</b>','教科书把试配、GTP 水解、校对与完全就位合称为进位。','EF-Tu','进位 · 水解 1 GTP','进位后肽链已经变长了吗？','还没有。此刻只是两个底物准备好了。'],
+['EF-Ts 帮 EF-Tu 换回 GTP','镜头转到核糖体外。EF-Tu 离开时带着 GDP，EF-Ts 促使 GDP 脱离，新的 GTP 才能结合。','恢复成 <b>EF-Tu·GTP</b> 后，它又能携带下一条氨基酰-tRNA。EF-Ts 是鸟嘌呤核苷酸交换因子，作用是加快交换。','这是并行的再利用过程。核糖体不必等这一个 EF-Tu 换完核苷酸才成肽。','EF-Ts|EF-Tu','核苷酸交换不额外水解 GTP','EF-Ts 会把 GDP 直接变成 GTP 吗？','不会。旧的 GDP 离开，新的 GTP 从细胞内的核苷酸池中结合上来。'],
+['成肽，① 把 fMet 交给 ②','盯着橙色的 Phe。它一直连着 ②，另一端的游离氨基接上 fMet。① 空了，二肽挂在 ② 上。','50S 的 <b>23S rRNA</b> 构成肽酰转移酶中心的催化核心。A 位氨基酸的 α-氨基进攻 P 位酯键的羰基碳，旧酯键断开，同时形成新肽键。','位置还没完成移动。P 位有一条空载 tRNA，A 位有一条带着二肽的 tRNA。','23S rRNA','成肽 · 无额外 ATP 或 GTP','为什么整条二肽会留在 ② 上？','反应断开的是 fMet 与 ① 的酯键。Phe 的羧基仍然连着 ②，所以 fMet–Phe 也就挂在 ② 上。'],
+['移位，② 带着二肽到 P 位','EF-G 促进核糖体向 mRNA 的 3′ 端前进一个密码子。固定核糖体看，mRNA 和两条 tRNA 一起向左移动。','<b>② 带着二肽从 A 到 P，① 从 P 到 E。</b> ② 始终对准 UUU。A 位露出 GGU，空载的 ① 随后离开。','这一步移动了三个核苷酸，肽键数量没有变化。图中省略了亚基旋转和 tRNA 的杂合态。','EF-G','移位 · 水解 1 GTP','肽链从 A 回到 P，是又换了一条 tRNA 吗？','没有。成肽后和移位后都挂在 ② 上，变的只是 ② 的位置。'],
+['第二轮进位，③ 带来 Gly','A 位现在读到 GGU。EF-Tu·GTP 把携带 Gly 的 ③ 送来，正确识别后水解 GTP 并离开。','看两个上端。P 位的 ② 连着 <b>fMet–Phe</b>，A 位的 ③ 连着 <b>Gly</b>。③ 会接下整条旧链。','这里把第二轮的试配、校对与就位合并。空载 ① 已离开，E 位 tRNA 的实际离开时机可变。','EF-Tu|EF-Ts','进位 · 水解 1 GTP','接下来哪两个氨基酸会形成新肽键？','Phe 的羰基和 Gly 的 α-氨基相连。旧的 fMet–Phe 肽键保持不变。'],
+['第二轮成肽，③ 接住整条链','② 松开的是整个 fMet–Phe。它与 ③ 上的 Gly 相连，在 A 位得到 fMet–Phe–Gly。','仍由 23S rRNA 所在的催化中心完成。<b>每次加入的新残基都在链的 C 端</b>，所以肽链沿 N → C 方向生长。','此时三肽有两个肽键，另有一个酯键把末端 Gly 连到 ③。','23S rRNA','成肽 · 无额外 ATP 或 GTP','如果现在数空位，P 位空了吗？','P 位上还站着空载的 ②。空载指 tRNA 没带氨基酸，空位指连 tRNA 也没有。'],
+['第二轮移位，A 位露出 UAA','③ 连着三肽，跟 GGU 一起从 A 位移到 P 位。空载的 ② 到达 E 位。','当 UAA 出现在 <b>A 位</b>，下一次进来的将是释放因子。现在三肽虽然合成完了，却还没有从 ③ 上脱落。','从 fMet 延长到三肽，共进行了两轮进位、两次成肽和两次移位。','EF-G','移位 · 水解 1 GTP','只算两轮延长用了多少 GTP？','进位两次、移位两次，一共 4 GTP。不包括装载、起始、终止因子周转和回收。'],
+['终止信号由谁来读？','A 位出现终止密码子。这里由释放因子占据 A 位，③ 和三肽仍然留在 P 位。','在标准细菌翻译中，<b>RF1 认 UAA、UAG，RF2 认 UAA、UGA</b>。UAA 两者都能识别，一次只需其中一种。试试切换终止密码子。','正常终止时没有对应的氨基酰-tRNA 进入。RF3 不直接读密码子。','RF1|RF2','识别本身不要求 RF1、RF2 水解 GTP','如果把 UAA 换成 UGA，三肽会变吗？','不会。三个终止密码子都不给链增加新残基，但负责识别的因子可能改变。'],
+['用水剪断最后一根酯键','释放因子让水参与反应，水解末端 Gly 与 ③ 之间的酯键。完整的三肽脱离了。','延长时，进攻酯键的是新氨基酸的氨基。终止时，参与水解的是<b>水分子</b>。两种反应都在大亚基的肽酰转移酶中心进行。','三肽内部的两根肽键全部保留。产物的 N 端是 fMet，C 端是 Gly。','RF1|RF2|23S rRNA','酯键水解 · 使用 H₂O','三个氨基酸之间的肽键也会断吗？','不会。如果把肽键也打断，刚合成的三肽就散了。'],
+['RF3 帮释放因子离场','图中 RF3 促进识别终止密码子的释放因子离开核糖体。释放因子可以再次使用。','把<b>识别、释放肽链、因子周转</b>分开记。前两项由 RF1 或 RF2 配合核糖体完成。细菌 RF3 是 GTP 酶，参与第三项。','这是常见的 RF3 辅助路径。RF1 或 RF2 也可能自行解离，图中不把 RF3 当成释放肽链的必要条件。','RF3|RF1|RF2','RF3 周转涉及 GTP 水解','RF3 跟 RRF 有什么不同？','RF3 帮释放因子离开。RRF 接下来与 EF-G 合作，拆开核糖体。'],
+['RRF 与 EF-G 接手','肽链已经走了，核糖体还在 mRNA 上。核糖体回收因子 RRF 进入，和 EF-G 一起促进亚基分离。','EF-G 在这里又发挥了一次作用。上次它促进的是 <b>tRNA 与 mRNA 移位</b>，这次它与 RRF 合作促使翻译后的 70S 解体。','这一阶段另计能耗，不要把回收用的 GTP 算进前面两轮移位。','RRF|EF-G','回收 · EF-G 水解 GTP','RRF 会识别 UAA 吗？','不会。它作用于肽链释放后的核糖体。'],
+['回到可再次起始的状态','50S 与 30S 分开，空载 tRNA 和 mRNA 释放。IF3 可结合 30S，避免两个亚基过早重新结合。','mRNA 可以再被读取，空载 tRNA 可以重新装载氨基酸，大小亚基也能再参与起始。<b>翻译机器循环使用。</b>','回收中各组分离开的先后可能不同。图中显示的是回收完成后的状态。','IF3|RRF','IF3 本身不水解 GTP','没有肽链的 tRNA 还能再用吗？','能。相应的氨基酰-tRNA 合成酶会再次给它装载氨基酸。'],
+['一条 mRNA 能同时合成多条链','把镜头拉远，换成一条更长的 mRNA。前面的核糖体走开后，后面的核糖体可以在同一个起点开始翻译。','一条 mRNA 同时结合多个核糖体形成<b>多核糖体</b>。它们各自沿 5′ → 3′ 读取同一编码区，每个核糖体独立合成一条肽链。','同一阅读框内，越靠近终止端，新生链通常越长。图中使用更长的编码区，本例的四个密码子放不下这么多核糖体。','','各核糖体独立消耗能量','这和多顺反子是一个概念吗？','多核糖体说的是核糖体数量。多顺反子说的是一条 mRNA 含多个可分别翻译的编码区。']
+];
+const atFactor=[3,5,6,8,6,7,10,12,13,14,18,18,20,21];
+
+const AColor=['#2b68bf','#bd591d','#008164'],ATint=['#d0e5ff','#ffe0b8','#c0edda'],ALabel=['fMet','Phe','Gly'];
+const navy='#14384b', teal='#006e63',rose='#b23758',mint='#d4f1e9';
+const E=194,P=320,A=446,D=126;
+const T=(x,y,s,n=19,c=navy,b=600,align='middle',more='')=>`<text x="${x}" y="${y}" text-anchor="${align}" dominant-baseline="central" fill="${c}" style="font-size:${n}px;font-weight:${b}" ${more}>${s}</text>`;
+const L=(x,y,u,v,c=navy,z=2,end='')=>`<line x1="${x}" y1="${y}" x2="${u}" y2="${v}" stroke="${c}" stroke-width="${z}" stroke-linecap="round" ${end}/>`;
+const B=(x,y,w,h,r,fill,c='none',z=1)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${fill}" stroke="${c}" stroke-width="${z}"/>`;
+const Path=(d,f,c='none',s=1,a='')=>`<path d="${d}" fill="${f}" stroke="${c}" stroke-width="${s}" stroke-linejoin="round" stroke-linecap="round" ${a}/>`;
+const circ=(x,y,r,fill,edge='none',w=1)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${fill}" stroke="${edge}" stroke-width="${w}"/>`;
+const g=(x,y,s,attrs='')=>`<g transform="translate(${x} ${y})" ${attrs}>${s}</g>`;
+const arr=(x,y,u,v,c=teal,w=3.2)=>{const a=Math.atan2(v-y,u-x);return L(x,y,u,v,c,w)+[.55,-.55].map(h=>L(u,v,u-12*Math.cos(a+h),v-12*Math.sin(a+h),c,w)).join('')};
+const mark=(x,y,str,col=teal,w=100,size=19)=>B(x-w/2,y-18,w,36,18,col)+T(x,y-1,str,size,'white',700);
+const defs=`<defs>
+<linearGradient id="s50" x2=".3" y2="1"><stop stop-color="#c9eee7"/><stop offset=".48" stop-color="#9bdbd0"/><stop offset="1" stop-color="#74c5b9"/></linearGradient>
+<linearGradient id="s30" x2=".1" y2="1"><stop stop-color="#afd9e7"/><stop offset="1" stop-color="#74b6ce"/></linearGradient>
+<linearGradient id="enz" x2=".7" y2="1"><stop stop-color="#e9e3ff"/><stop offset="1" stop-color="#b5a5e2"/></linearGradient>
+<filter id="sShade" x="-20%" y="-30%" width="150%" height="180%"><feDropShadow dx="0" dy="5" stdDeviation="5" flood-color="#2d6272" flood-opacity=".12"/></filter>
+<pattern id="speck" width="29" height="26" patternUnits="userSpaceOnUse"><circle cx="5" cy="6" r="1.6" fill="#368d84" opacity=".08"/><circle cx="19" cy="18" r="1.3" fill="#237a7f" opacity=".08"/></pattern></defs>`;
+const bigPath='M102 235 Q76 213 100 170 C93 142 105 124 134 114 Q139 74 191 78 C205 37 250 28 279 46 C309 20 358 29 386 62 Q417 40 456 73 Q514 67 520 127 C546 136 556 163 548 192 Q570 239 530 267 Q512 292 457 280 C410 269 385 291 342 283 C304 278 286 265 246 278 Q181 296 147 275 Q113 275 102 235Z';
+const littlePath='M123 340 C93 321 102 294 136 291 Q166 276 221 292 Q253 285 299 294 C360 307 403 286 453 292 Q536 274 536 335 Q552 375 510 389 Q502 411 450 402 C409 425 355 398 316 409 C283 418 259 404 230 409 Q187 419 171 398 Q114 393 123 340Z';
+function big(){
+ return Path(bigPath,'url(#s50)','#61b4a8',1.8,'filter="url(#sShade)"')+Path(bigPath,'url(#speck)')+Path('M127 162 Q124 131 158 125 Q161 92 205 93 Q218 51 273 61','none','#d1f4eb',6)+Path('M122 233 C142 271 166 247 202 264 M479 263 Q539 265 534 214','none','#62b9aa',8)+[E,P,A].map(x=>B(x-48,151,96,117,44,'#ffffff42')).join('');
+}
+function small(){
+ return Path(littlePath,'url(#s30)','#68abc1',1.8,'filter="url(#sShade)"')+Path(littlePath,'url(#speck)')+Path('M155 367 Q169 386 201 384 M470 389 Q509 387 513 362','none','#68abc2',6);
+}
+function lab(x,y,w,s,c=navy){return L(x,y,x+w,y,c,1.4)+circ(x,y,3,c)+T(x+w+8,y-1,s,18,c,650,'start')}
+function sites(){
+ return [E,P,A].map((x,i)=>T(x,372,['E · 出口','P · 给位','A · 受位'][i],20,navy,750)).join('');
+}
+function trna(i,withLabel=true){
+ const col=AColor[i],fill=ATint[i];
+ let d='M-11 1 L-11 28 Q-11 42 -25 35 C-51 21 -60 56 -44 68 Q-35 74 -23 70 Q-10 65 -10 82 L-10 91 C-42 111 -10 128 0 126 C12 128 41 110 10 91 L10 82 Q10 66 23 70 C51 82 63 42 41 34 Q32 30 23 36 Q11 41 11 25 L11 1 Z';
+ let s=Path(d,fill,col,3.2)+Path('M-31 41 Q-43 39 -43 54 M30 41 Q45 39 43 53','none','white',3);
+ for(let y of [8,16,24,80,87])s+=L(-7,y,7,y,col,1.7);
+ for(let x of [-18,0,18])s+=L(x,108,x,127,col,3.8);
+ s+=L(0,0,0,-8,col,4);
+ return s+(withLabel?T(0,52,'tRNA '+['①','②','③'][i],21,col,800):'');
+}
+function residue(i,name=ALabel[i]){return B(-36,-18,72,36,18,AColor[i],'white',1.6)+T(0,-1,name,20,'white',700)}
+function aa(x,y,i,name){return g(x,y,residue(i,name))}
+function peptide(n,x,y,free=false){
+ let s='';for(let k=n-1;k>=0;k--){const a=x-k*(free?96:79),b=y-k*(free?0:43);
+ if(k>0)s+=L(a,b,a+(free?96:79),b+(free?0:43),navy,4);
+ }for(let k=n-1;k>=0;k--)s+=aa(x-k*(free?96:79),y-k*(free?0:43),n-1-k);
+ return s
+}
+const stopName=()=>state.stop;
+function seq(offset,start=0){
+ const x=P-offset*D;
+ let h=L(x-41,326,x+419,326,'#347283',6);
+ [ 'AUG','UUU','GGU',stopName() ].forEach((cod,i)=>{
+ let u=x+D*i, c=i===3?rose:navy;
+ h+=B(u-40,307,80,38,10,i===3?'#ffdfeb':'#fff',i===3?'#e399b1':'#7095a5',1.5)+T(u+1,324.6,cod,22,c,750,'middle','letter-spacing="3"');
+ });
+ return h+(start?'':T(x-56,326,'5′',18,navy,700))+T(Math.min(749,x+434),326,'3′',17,navy,700)
+}
+function enzyme(x,y,name,cap=''){
+ let s=Path('M-63 6 Q-80 -21 -45 -28 Q-25 -49 -2 -32 Q40 -50 49 -23 Q81 -3 59 16 Q48 44 24 33 Q-6 47 -23 30 Q-59 38 -63 6Z','url(#enz)','#8c78b9',2)+T(0,-1,name,22,'#433177',750);
+ if(cap)s+=mark(0,43,cap,'#624698',cap.length>6?138:95,17);
+ return g(x,y,s);
+}
+function motionGroup(content,displacement,delay=0){return g(0,0,content,'data-drift="'+displacement+'" data-delay="'+delay+'"')}
+
+const euf=[
+  {
+    "id":"aaRS",
+    "stage":"活化",
+    "name":"氨基酰-tRNA 合成酶",
+    "job":"先用 ATP 活化氨基酸，生成氨基酰-AMP。再将氨基酸接到匹配的 tRNA 的 3′-CCA 末端，形成酯键并释放 AMP。",
+    "pitfall":"真核细胞质中的起始 tRNA 携带 Met，通常不再加甲酰基。",
+    "energy":"1 ATP → AMP + PPᵢ，含 PPᵢ 水解共计 2 个高能磷酸键"
+  },
+  {
+    "id":"eIF1",
+    "stage":"起始",
+    "name":"真核起始因子 1",
+    "job":"帮助 40S 保持适合扫描的开放状态，降低误选起始位点的概率。当起始 tRNA 与合适的 AUG 正确配对后，eIF1 离开。",
+    "pitfall":"扫描时遇到的第一个 AUG 若周围序列不合适，核糖体可能继续向下游扫描。",
+    "energy":"不直接消耗 ATP 或 GTP"
+  },
+  {
+    "id":"eIF1A",
+    "stage":"起始",
+    "name":"真核起始因子 1A",
+    "job":"在 40S 的 A 位附近结合，与 eIF1 配合，帮助扫描和选择起始密码子。它还协助 eIF5B 完成大小亚基的组装。",
+    "pitfall":"eIF1A 参与起始，eEF1A 在延长阶段递送氨基酰-tRNA。",
+    "energy":"不直接消耗 ATP 或 GTP"
+  },
+  {
+    "id":"eIF2",
+    "stage":"起始",
+    "name":"真核起始因子 2",
+    "job":"与 GTP、起始 Met-tRNAᵢ 形成三元复合物，把起始 tRNA 带到 40S。选定起点后，eIF2 以结合 GDP 的形式离开。",
+    "pitfall":"eIF2B 帮 eIF2 释放 GDP、重新结合 GTP，使它能再次递送起始 tRNA。",
+    "energy":"每次正常起始水解 1 GTP，由 eIF5 促进"
+  },
+  {
+    "id":"eIF3",
+    "stage":"起始",
+    "name":"真核起始因子 3",
+    "job":"结合 40S，帮助组装 43S 起始前复合物，并防止 60S 过早加入。在哺乳动物中，它可通过 eIF4G 帮助 43S 与 mRNA 结合。",
+    "pitfall":"43S 还没装上 mRNA，结合 mRNA 后才形成 48S 起始复合物。",
+    "energy":"不直接消耗 ATP 或 GTP"
+  },
+  {
+    "id":"eIF5",
+    "stage":"起始",
+    "name":"真核起始因子 5",
+    "job":"促进 eIF2 水解结合的 GTP。选定起始密码子后，无机磷酸释放，随后 eIF2-GDP 从复合物中解离。",
+    "pitfall":"eIF5 促进 eIF2 水解 GTP，名字相近的 eIF5B 则负责促进 60S 加入。",
+    "energy":"促进 eIF2 水解 GTP，不另计一分子 GTP"
+  },
+  {
+    "id":"eIF4F",
+    "stage":"起始",
+    "name":"帽结合起始因子复合物",
+    "job":"eIF4E 识别 mRNA 的 5′ 帽，eIF4G 连接多个起始因子。eIF4A 利用 ATP 解开局部 RNA 二级结构，帮助招募和扫描。",
+    "pitfall":"5′ 帽帮助招募小亚基，真正的起始位置还要靠扫描和密码子配对来确定。",
+    "energy":"eIF4A 水解 ATP，消耗量随 RNA 结构等条件而变"
+  },
+  {
+    "id":"PABP",
+    "stage":"起始",
+    "name":"多聚腺苷酸结合蛋白",
+    "job":"结合 mRNA 3′ 端的 poly(A) 尾，还能与靠近 5′ 帽的 eIF4G 相互作用。这样可使 mRNA 两端靠近，促进翻译起始。",
+    "pitfall":"PABP 识别 3′ 尾，eIF4E 识别 5′ 帽，两端靠近也不会改变读码方向。",
+    "energy":"不直接消耗 ATP 或 GTP"
+  },
+  {
+    "id":"eIF5B",
+    "stage":"起始",
+    "name":"真核起始因子 5B",
+    "job":"选定起始密码子后，结合 GTP 的 eIF5B 促进 60S 加入。随后它水解 GTP，与 eIF1A 一同离开，使 80S 进入延长阶段。",
+    "pitfall":"eIF2 把起始 tRNA 带到小亚基，eIF5B 负责后续的大小亚基结合。",
+    "energy":"每次正常起始另水解 1 GTP"
+  },
+  {
+    "id":"18S rRNA",
+    "stage":"起始",
+    "name":"40S 小亚基的核糖体 RNA",
+    "job":"构成 40S 小亚基的结构和解码核心。起始时帮助检查起始密码子与反密码子的配对，延长时继续参与选择匹配的 tRNA。",
+    "pitfall":"典型真核细胞质翻译通过招募和扫描选定起点，无需细菌式的 SD 配对。",
+    "energy":"配对检查本身不直接消耗 GTP"
+  },
+  {
+    "id":"28S rRNA",
+    "stage":"延长",
+    "name":"哺乳动物 60S 大亚基的核糖体 RNA",
+    "job":"构成大亚基肽酰转移酶中心的催化核心。A 位氨基酸的游离氨基进攻 P 位肽酰-tRNA 的酯键羰基，整条肽链转到 A 位。",
+    "pitfall":"18S rRNA 参与解码，28S rRNA 参与成肽，后者与细菌的 23S rRNA 功能相对应。",
+    "energy":"利用原有酯键储存的能量，无需额外水解 ATP 或 GTP"
+  },
+  {
+    "id":"eEF1A",
+    "stage":"延长",
+    "name":"真核延长因子 1A",
+    "job":"结合 GTP，把新的氨基酰-tRNA 送入 A 位。正确的密码子配对促使 eEF1A 水解 GTP 并离开，tRNA 随后完全就位。",
+    "pitfall":"功能对应细菌的 EF-Tu，起始时直接进 P 位的 Met-tRNAᵢ 由 eIF2 递送。",
+    "energy":"每次正常进位水解 1 GTP"
+  },
+  {
+    "id":"eEF1B",
+    "stage":"延长",
+    "name":"真核延长因子 1B 复合物",
+    "job":"促进 eEF1A 释放 GDP，使它能重新结合 GTP。恢复活性的 eEF1A 可以继续递送下一条氨基酰-tRNA。",
+    "pitfall":"它对应细菌的 EF-Ts，负责交换核苷酸，不把 GDP 直接磷酸化为 GTP。",
+    "energy":"促进 GDP 与 GTP 交换，自身不水解 GTP"
+  },
+  {
+    "id":"eEF2",
+    "stage":"延长",
+    "name":"真核延长因子 2",
+    "job":"使 80S 沿 mRNA 向 3′ 端前进一个密码子。携带肽链的 tRNA 从 A 位移至 P 位，空载 tRNA 经 E 位离开。",
+    "pitfall":"它对应细菌的 EF-G。成肽时肽链转向 A 位，移位时带链的 tRNA 回到 P 位。",
+    "energy":"每次正常移位水解 1 GTP"
+  },
+  {
+    "id":"eRF1",
+    "stage":"终止",
+    "name":"真核释放因子 1",
+    "job":"能识别 A 位的 UAA、UAG、UGA 三种终止密码子。它帮助核糖体用水切断 P 位肽链和 tRNA 之间的酯键，释放完整肽链。",
+    "pitfall":"细菌的 RF1、RF2 分担识别任务，真核细胞质中由 eRF1 识别全部三种终止密码子。",
+    "energy":"eRF1 自身不水解 GTP"
+  },
+  {
+    "id":"eRF3",
+    "stage":"终止",
+    "name":"真核释放因子 3",
+    "job":"结合 GTP，与 eRF1 一起进入终止复合物。终止密码子被识别后，eRF3 水解 GTP 并离开，使 eRF1 能充分就位，促进肽链释放。",
+    "pitfall":"eRF3 在肽链释放前就参与终止，细菌 RF3 的典型作用则是促进 RF1 或 RF2 解离。",
+    "energy":"正常终止时由 eRF3 水解 1 GTP"
+  },
+  {
+    "id":"ABCE1",
+    "stage":"回收",
+    "name":"核糖体回收 ATP 酶",
+    "job":"eRF3 离开后，ABCE1 与 eRF1 配合，帮助 80S 分成 60S 和 40S。留在 40S 上的 mRNA 和空载 tRNA 再由其他因子协助释放。",
+    "pitfall":"真核细胞质回收主要靠 ABCE1，细菌回收主要靠 RRF 与 EF-G。",
+    "energy":"ABCE1 在回收循环中结合并水解 ATP"
+  }
+]
+;
+const euLessons=[
+['从游离组分开始','先找 40S、60S、mRNA 和三条 tRNA。它们还没有装配在一起。','本例演示<b>哺乳动物胞质中的典型帽依赖翻译</b>。40S 负责读码，60S 提供成肽中心。mRNA 提供顺序，tRNA 把对应的氨基酸带来。','蓝色 ① 是起始 tRNA，橙色 ② 和绿色 ③ 分别负责 Phe 和 Gly。沿同一条 mRNA 跟着它们走。','18S rRNA|28S rRNA','尚未开始合成','40S 和 60S 结合为什么叫 80S？','S 是沉降系数的单位。大小亚基结合后，整体形状和摩擦阻力也变了，数值不能直接相加。'],
+['从选中的 AUG 开始读','按 5′ → 3′ 看，AUG、UUU、GGU 依次指定 Met、Phe、Gly，最后的 UAA 让翻译停止。','mRNA 前面的 5′ 帽和非翻译区帮助选择起点。<b>一旦确定读框</b>，延长时就每三个核苷酸读一个密码子。','真核胞质中，第一个残基通常是普通甲硫氨酸 Met。起点如何确定，稍后看小亚基扫描。','18S rRNA','读码示意','mRNA 的帽子也会变成氨基酸吗？','不会。帽结构参与招募翻译机器，不是这里的编码序列。'],
+['tRNA 两端分别认什么？','下端的反密码子与 mRNA 反向配对，上端 3′-CCA 的末端腺苷可以连接氨基酸。','例如 5′-AUG-3′ 与 <b>3′-UAC-5′</b> 对齐。密码子第三位面对反密码子的 5′ 端第一位，这里有时允许摆动配对。','核糖体主要检查密码子与反密码子的配对。要把正确的氨基酸装上去，还得靠相应的合成酶。','aaRS|18S rRNA','配对示意','若将起始反密码子按 5′ 到 3′ 写出呢？','把配对图中的 3′-UAC-5′ 反向写，即 5′-CAU-3′。'],
+['先用 ATP 活化 Met','甲硫氨酰-tRNA 合成酶选中 Met，利用 ATP 生成酶结合的 Met–AMP。','在 Mg²⁺ 参与下，这一步释放焦磷酸 PPᵢ，随后 PPᵢ 可水解成两个无机磷酸。<b>此时 Met 还没有连上 tRNA。</b>','氨基酰-tRNA 合成酶统称 aaRS。许多合成酶有编辑功能，可以清除误活化或误装载的产物。','aaRS','活化 · ATP 裂解至 AMP 水平','为什么按两个高能磷酸键当量计算？','ATP 裂解产生 PPᵢ，随后 PPᵢ 也被水解。合计相当于消耗两个高能磷酸键。'],
+['① 接过活化的 Met','合成酶把 Met 转到起始 tRNA 的 3′-CCA 末端，AMP 随之离开。','Met 的羧基与末端腺苷 A76 的核糖羟基形成<b>酯键</b>。成肽时，连接在 3′ 位的这个酯键将参与反应。','起始和延长用的甲硫氨酸 tRNA 是不同的分子。它们可以装同一种氨基酸，但会被不同的递送因子识别。','aaRS','装载 · 不再另用 ATP','Met 与 ① 之间形成肽键了吗？','这里形成的是酯键。等第二个氨基酸就位，才会出现第一个肽键。'],
+['eIF2 接走起始 tRNA','结合 GTP 的 eIF2 找到带着 Met 的 ①，三者组成起始三元复合物。','注意 ① 上端仍是 <b>Met</b>。真核胞质起始 tRNA 装上 Met 后，无需再甲酰化。起始 tRNA 的结构帮助 eIF2 认出它。','② 和 ③ 可由各自的合成酶并行装上 Phe 和 Gly，之后由延长因子递送。','eIF2|aaRS','eIF2 结合 GTP，稍后水解','eIF2 的任务包括给 ① 装载 Met 吗？','装载由合成酶完成。eIF2 负责把已经带着 Met 的起始 tRNA 招募到小亚基。'],
+['40S 装配成 43S','起始三元复合物与 40S、eIF1、eIF1A、eIF3、eIF5 等会合，形成 43S 起始前复合物。','<b>eIF1 和 eIF1A</b> 帮助保持适合扫描的构象并参与起点选择。eIF3 协助组织复合物和招募 mRNA，eIF5 参与后续的 GTP 水解调控。','40S 中含 18S rRNA。这里按功能展开装配，真实细胞内各组分可按不同顺序结合。','eIF1|eIF1A|eIF3|eIF5|eIF2|18S rRNA','起始三元复合物携带 GTP','43S 已经包含 60S 吗？','还没有。此时小亚基带着起始 tRNA 和多种起始因子，准备与 mRNA 会合。'],
+['从 5′ 帽招募 43S','eIF4F 在帽端组织起始，PABP 结合 poly(A) 尾，43S 被招募到 mRNA 的 5′ 端附近。','eIF4F 中，<b>eIF4E 认帽，eIF4G 做连接，eIF4A 帮助解开局部 RNA 结构</b>。eIF4G 可与 PABP 及 eIF3 相互作用，使 mRNA 和小亚基会合。','最先找到的是进入 mRNA 的位置。真正的起始密码子还要靠扫描选择。','eIF4F|PABP|eIF3','eIF4A 解旋涉及 ATP 水解','PABP 抓住哪一端？','它结合 3′ 端的 poly(A) 尾。负责识别 5′ 帽的是 eIF4E。'],
+['48S 扫描并选中 AUG','小亚基带着 ① 沿 5′ 非翻译区向 3′ 端扫描，直到 ① 在 P 位与合适的 AUG 配对。','43S 与 mRNA 结合后形成扫描型 <b>48S 复合物</b>。AUG 周围合适的 Kozak 序列环境有助于稳定起始选择。确认起点时，复合物闭合，eIF1 解离。','扫描时还没有固定读框。若一个 AUG 所处的序列环境较弱，有时会被略过。','eIF1|eIF1A|eIF2|eIF4F|18S rRNA','解开 RNA 结构可消耗 ATP','Kozak 序列是和 18S rRNA 配对的吗？','这里的 Kozak 指起始密码子周围的序列环境。AUG 与起始 tRNA 的反密码子配对。'],
+['60S 加入，形成 80S','确认起点后，eIF2·GDP 等因子陆续离开。eIF5B·GTP 促进 60S 加入，起始 tRNA 留在 P 位。','<b>eIF5 促进 eIF2 水解 GTP</b>。水解可在扫描中开始，起点确认使无机磷酸释放。亚基结合后，<b>eIF5B 自己也水解 GTP</b>，随后与 eIF1A 离开。','成熟 80S 的 P 位带着 Met，A 位对准 UUU。eIF2B 能帮助 eIF2 释放 GDP，重新结合 GTP。','eIF5|eIF2|eIF5B|eIF1A','典型起始 · 合计 2 GTP，扫描用 ATP 另计','eIF5 和 eIF5B 哪个负责促成亚基结合？','eIF5B。eIF5 负责促进 eIF2 的 GTP 水解。'],
+['② 先在 A 位试配','eEF1A·GTP 带着 Phe-tRNA 到达 A 位，② 的反密码子先核对 UUU。','40S 的解码中心检查配对。此时 ② 的氨基酸端仍受 eEF1A 约束，<b>Phe 尚未完全进入成肽中心</b>。','起始时递送 ① 的 eIF2 已经离开。现在运送延长用 tRNA 的是 eEF1A。','eEF1A|18S rRNA','eEF1A 携带 GTP','谁决定 ② 一开始带的是 Phe？','苯丙氨酰-tRNA 合成酶完成装载，eEF1A 接手递送。'],
+['Phe 完全就位','正确配对促使 eEF1A 水解 GTP 并离开，② 的上端向 60S 的成肽中心靠近。','P 位的 ① 连着 <b>Met</b>，A 位的 ② 连着 <b>Phe</b>。现在两根酯键都在，Met 与 Phe 还没有相连。','试配、GTP 水解、校对和完全就位合起来构成进位。','eEF1A','进位 · 水解 1 GTP','这一步已经多了一个肽键吗？','还没有。下一步转肽才把两个残基连接起来。'],
+['eEF1B 帮 eEF1A 再利用','离开的 eEF1A 带着 GDP。eEF1B 帮它释放 GDP，让新的 GTP 结合。','重新得到 <b>eEF1A·GTP</b> 后，它就能再运送氨基酰-tRNA。eEF1B 是核苷酸交换因子。','交换可以与核糖体上的反应并行，成肽无需等待这一分子 eEF1A 返回。','eEF1B|eEF1A','交换本身不额外水解 GTP','eEF1B 会把 GDP 加磷变成 GTP 吗？','不会。GDP 离开后，来自细胞核苷酸池的 GTP 重新结合。'],
+['成肽，① 把 Met 交给 ②','橙色 Phe 仍连着 ②，它的游离氨基接住 Met。① 空了，二肽 Met–Phe 挂在 A 位的 ② 上。','哺乳动物 60S 中的 <b>28S rRNA</b> 构成肽酰转移酶中心的催化核心。Phe 的 α-氨基进攻 Met 与 ① 之间酯键的羰基碳，形成肽键。','肽链已经换了载体，② 还没完成向 P 位的移位。','28S rRNA','成肽 · 无额外 ATP 或 GTP','为什么 ② 能抓住整条二肽？','Phe 与 ② 的酯键保留下来，Met 接到了 Phe 的氨基上。'],
+['② 带着二肽移到 P 位','eEF2 促进核糖体沿 mRNA 前进一个密码子。固定核糖体看，② 和 UUU 一起左移。','<b>② 从 A 到 P，① 从 P 到 E。</b> 新的 A 位对准 GGU，空载 ① 随后离开。','这里省略亚基旋转及 tRNA 杂合态。整个过程中，二肽始终挂在 ② 上。','eEF2','移位 · 水解 1 GTP','此时二肽还连在 Phe 上吗？','是。移动的是整条带着二肽的 tRNA，链的末端仍是 Phe。'],
+['第二轮进位，③ 带来 Gly','eEF1A·GTP 把 Gly-tRNA 送到 A 位，③ 对准 GGU。正确识别后 eEF1A 水解 GTP 并离开。','P 位 ② 抓着 <b>Met–Phe</b>，A 位 ③ 抓着 <b>Gly</b>。下一步要转移的是整个二肽。','③ 只带来一个新残基。② 与 ③ 的编号用来追踪各自的去向。','eEF1A|eEF1B','进位 · 水解 1 GTP','接下来哪两个残基之间会出现新肽键？','Phe 与 Gly 之间。原来的 Met–Phe 肽键会保留。'],
+['③ 接住整个二肽','Gly 的氨基接上原有二肽，A 位的 ③ 现在连着 Met–Phe–Gly。','60S 的肽酰转移酶中心再次催化转肽。<b>新残基接在原链 C 端</b>，所以合成方向为 N 端到 C 端。','P 位 ② 已空载。三肽内部有两个肽键，末端 Gly 还通过一个酯键连着 ③。','28S rRNA','成肽 · 无额外 ATP 或 GTP','P 位已经空了吗？','P 位还有 ②，只是它上面已经没有肽链。'],
+['三肽移到 P 位','③ 与 GGU 一起移到 P 位，空载 ② 进入 E 位，A 位出现终止密码子。','eEF2 再次完成移位。<b>三肽的长度已经确定，但它仍通过 Gly 连着 ③。</b>','从 Met 到三肽，经历两轮进位、两次成肽和两次移位。','eEF2','移位 · 水解 1 GTP','单算这两轮延长，一共水解了几个 GTP？','eEF1A 用两个，eEF2 用两个，合计四个。不包括活化、起始、终止和回收。'],
+['eRF1 识别终止信号','eRF1 和 eRF3·GTP 一起到达核糖体，由 eRF1 在 A 位直接识别终止密码子。','<b>eRF1 可以识别 UAA、UAG、UGA 三种终止密码子。</b> eRF3 是 GTP 酶，协助 eRF1 高效完成终止。','③ 和三肽还在 P 位。进入 A 位的释放因子不带氨基酸。','eRF1|eRF3','eRF3 结合 GTP','把 UAA 改为 UGA，还需要换一种识别因子吗？','无需更换。真核胞质的 eRF1 能识别这三种终止信号。'],
+['三肽从 ③ 上脱离','eRF3 水解 GTP 并离开，eRF1 的催化区进入成肽中心，促使水分子水解 Gly 与 ③ 之间的酯键。','<b>GTP 水解</b>帮助释放因子改变结合状态。<b>肽酰-tRNA 酯键水解</b>才真正把三肽释放出来。','Met–Phe–Gly 的两个肽键都保留。eRF1 此时还可以留在核糖体上参与回收。','eRF3|eRF1|28S rRNA','eRF3 水解 1 GTP，断酯键用水','释放以后，③ 上还连着 Gly 吗？','不再连接。Gly 是三肽的一部分，随三肽一起离开。'],
+['ABCE1 接手回收','eRF3 离场后，ABCE1 可结合核糖体，与留在上面的 eRF1 接触。','ABCE1 是一种 <b>ATP 酶</b>。它能帮助核糖体从终止状态进入回收状态，为大小亚基分离做准备。','图中把肽链释放与 ABCE1 招募依次展开。真实过程中两者可以紧密衔接。','ABCE1|eRF1','ABCE1 进入 ATP 结合与水解循环','ABCE1 也负责读取 UAA 吗？','读取终止密码子的是 eRF1。ABCE1 的主要任务是回收核糖体。'],
+['80S 拆回 60S 和 40S','ABCE1 与 eRF1 配合，通过 ATP 结合和水解循环推动亚基分离及因子周转。','<b>60S 先释放出来。</b> 40S 上还可以保留 mRNA 和空载 ③，亚基分开与 RNA 完全脱离是两个环节。','回收的 ATP 消耗单独计算，不能并入两轮肽链延长的 GTP。','ABCE1|eRF1','回收 · ABCE1 的 ATP 循环','大亚基一离开，40S 就一定清空了吗？','不一定。小亚基还需要释放残留的 tRNA 和 mRNA。'],
+['清空小亚基，回收 RNA','残留的空载 ③ 和 mRNA 从 40S 脱离，起始因子可以重新利用小亚基。','eIF1、eIF1A 和 eIF3 等可参与清理 40S。细胞也有 eIF2D 或 DENR–MCTS1 等途径来完成这一工作。','不同路径中因子的离开时间可以不同。这里展示完整回收，mRNA 保持完整时还能再次翻译。','eIF1|eIF1A|eIF3|ABCE1','亚基与因子可再利用','空载 ③ 怎样重新获得 Gly？','由甘氨酰-tRNA 合成酶再次消耗 ATP，给这条 tRNA 装上 Gly。'],
+['一条三肽完成，其他组分去哪里？','产物是 Met–Phe–Gly。三个 tRNA 可以重新装载，40S、60S 和各类因子也能参加下一轮翻译。','完整的 mRNA 可反复使用。在更长的编码区上，多个核糖体还能同时读取同一条 mRNA，形成<b>多核糖体</b>，各自合成一条肽链。','这里的短序列用来追踪单轮翻译。实际蛋白质还可能折叠、切割、修饰或被运送到特定位置。','aaRS|eIF2|ABCE1','下一轮重新计能量','一条 mRNA 同时被多个核糖体读，需要多个编码区吗？','不需要。多个核糖体可以依次从同一个起点开始翻译同一个编码区。']
+];
+const diffNotes=[
+'细菌用 30S 和 50S，真核胞质用 40S 和 60S。先看游离组分如何会合。',
+'同一条编码序列，细菌起始用 fMet，真核胞质起始用 Met。',
+'两边的 tRNA 都反向配对。解码中心分别含 16S 和 18S rRNA。',
+'两边都先用 ATP 生成氨基酰-AMP，此时都没有肽键。',
+'两边都先让 Met 与起始 tRNA 的末端形成酯键。',
+'细菌要把起始 Met 甲酰化。真核胞质保留普通 Met，由 eIF2·GTP 招募。',
+'细菌 IF1、IF3 帮助 30S 选择起点。真核 40S 先与起始 tRNA 等组成 43S。',
+'细菌靠 SD 与 16S rRNA 配对定位。真核通过 5′ 帽招募小亚基。',
+'细菌的 IF2 帮 fMet-tRNA 就位。真核 48S 沿 mRNA 扫描，结合 Kozak 环境选 AUG。',
+'细菌由 IF2 参与形成 70S。真核由 eIF2 和 eIF5B 分担起始任务，形成 80S。',
+'送 ② 进 A 位，细菌用 EF-Tu，真核用 eEF1A。',
+'两边的递送因子都水解 GTP 后离开。P 位分别是 fMet 和 Met。',
+'恢复递送能力，细菌靠 EF-Ts，真核靠 eEF1B。两者都促进 GDP 离开。',
+'细菌用 23S rRNA，哺乳动物胞质用 28S rRNA。二肽都转到 A 位的 ②。',
+'EF-G 和 eEF2 分别促进移位。两边的 ② 都带着二肽从 A 位移到 P 位。',
+'第二轮仍由 EF-Tu 或 eEF1A 送来 ③。新残基都是 Gly。',
+'③ 接住整条旧链。细菌三肽以 fMet 开头，真核三肽以 Met 开头。',
+'两边的 A 位都露出终止信号。单算两轮延长，各消耗 4 个 GTP。',
+'细菌由 RF1、RF2 分工，真核由 eRF1 识别全部三种终止密码子。',
+'两边都水解末端酯键。真核 eRF3 已在肽链释放前参与，细菌 RF3 主要协助释放因子周转。',
+'细菌 RF3 帮助 RF1 或 RF2 离开。真核 eRF1 还能留下来与 ABCE1 合作。',
+'拆分核糖体，细菌用 RRF 和 EF-G，涉及 GTP。真核用 ABCE1，涉及 ATP。',
+'细菌回收 30S，真核回收 40S。残留的 tRNA 和 mRNA 都可重新利用。',
+'两边各释放一条三肽。核糖体和 tRNA 可继续工作，较长的 mRNA 还能形成多核糖体。'
+];
+
+// Persistent molecular identities. The same time coordinate drives every pose and bond.
+const cueTime=[0,3,7,11,18,25,32,40,48,57,65,72,78,86,94,102,110,117,124,131,138,145,152,160,166];
+const seconds=cueTime.at(-1);
+function getCue(sec){return Math.min(23,Math.max(0,cueTime.findLastIndex(x=>x<=sec)))}
+function frac(sec){const k=getCue(sec);return k+(sec-cueTime[k])/(cueTime[k+1]-cueTime[k])}
+const clamp=x=>Math.min(1,Math.max(0,x)),smooth=x=>clamp(x)**2*(3-2*clamp(x)),lerp=(a,b,k)=>a+(b-a)*k;
+function curve(t,pts){
+ let x=pts[0];for(let j=1;j<pts.length;j++){const y=pts[j];if(t<y[0]){
+ let k=smooth((t-x[0])/(y[0]-x[0])),arc=4*k*(1-k);
+ return [lerp(x[1],y[1],k)+arc*(y[5]||0),lerp(x[2],y[2],k)+arc*(y[4]||0),lerp(x[3]??1,y[3]??1,k)]}x=y}
+ return [x[1],x[2],x[3]??1]
+}
+const labelEU={'IF1':'eIF1A','IF2':'eIF2','IF3':'eIF3','EF-G':'eEF2','RF1':'eRF1','RF3':'eRF3','RRF':'ABCE1','EF-Tu':'eEF1A','EF-Ts':'eEF1B','eIF4F':'eIF4F','50S':'60S','30S':'40S'};
+let followID='';
+function makeFlow(eu,host,hintID){
+const root=$(host),pr=eu?'eu-':'ba-';
+const sel=id=>root.querySelector('#'+pr+id);
+const dock=eu?['IF3','eIF1','IF1','IF2','eIF5','eIF5B','eIF4F','PABP','EF-G','RF1','RF3','RRF','EF-Tu','EF-Ts','MetRS','PheRS','GlyRS']:['IF3','IF1','IF2','EF-G','RF1','RF2','RF3','RRF','EF-Tu','EF-Ts','FMT','MetRS','PheRS','GlyRS'];
+const rack=i=>eu?32+i*63.5:46+i*76;
+const names=['① 起始 tRNA','② Phe-tRNA','③ Gly-tRNA'];
+const pX=488,aX=614,eX=362,Y=277,bench=[770,890,1010], endRack=[71,183,295];
+const c5='#195968',cG='#5C4596';
+const timing=[
+ ['开场','上方是待用因子，右侧是三条空载 tRNA。'],
+ ['读码','同一条 mRNA 从左向右读，AUG 是起点。'],
+ ['识别','tRNA 上端装氨基酸，下端用反密码子读码。'],
+ ['活化','三种合成酶各自选择氨基酸，并利用 ATP 活化。'],
+ ['装载','氨基酸接到各自 tRNA 上，AMP 释放。'],
+ ['甲酰化','FMT 把甲酰基转交给 ① 上的 Met。'],
+ ['起始','IF3 结合 30S，IF1 暂占 A 位。'],
+ ['定位','SD 与 16S rRNA 配对，让 AUG 对准 P 位。'],
+ ['招募','IF2 和 GTP 带着蓝色 ① 进入 P 位。'],
+ ['组装','50S 加入，三种起始因子陆续返回。'],
+ ['试配','EF-Tu 和 GTP 送来橙色 ②，核对 UUU。'],
+ ['进位','EF-Tu 带 GDP 离开，② 在 A 位就位。'],
+ ['交换','EF-Ts 促使 GDP 脱离，EF-Tu 结合新 GTP。'],
+ ['成肽','① 交出 fMet，二肽挂在 A 位的 ② 上。'],
+ ['移位','② 与 UUU 一起到 P 位，① 经 E 位离开。'],
+ ['进位','同一个 EF-Tu 再次出发，送来绿色 ③。'],
+ ['成肽','二肽与 Gly 相连，三肽挂在 ③ 上。'],
+ ['移位','③ 与 GGU 一起到 P 位，② 进入 E 位。'],
+ ['识别','释放因子进入 A 位，三肽仍然挂在 ③ 上。'],
+ ['释放','水解 Gly 与 ③ 之间的酯键，三肽完整离开。'],
+ ['因子回收','RF3 帮释放因子离开，再自行返回。'],
+ ['拆分','RRF 与 EF-G 协作，准备分开两个亚基。'],
+ ['回收','50S 离开，③ 和 mRNA 释放，IF3 结合 30S。'],
+ ['完成','三肽留在上方。三条 tRNA 都已卸载，可以再用。']
+];
+const routeInfo={
+ '①':'① 装上 Met，经甲酰化后直接进 P 位。交出 fMet，经 E 位回收。',
+ '②':'② 从 A 位接收 fMet，带着二肽移到 P 位。交出二肽后再到 E 位。',
+ '③':'③ 从 A 位接过二肽，带着三肽移到 P 位。酯键水解后随核糖体回收。',
+ 'Met':'Met 先装载到 ①，再甲酰化为 fMet，最终留在三肽 N 端。',
+ 'Phe':'Phe 先与 ② 相连，接受 fMet 后，被交给 ③ 上的 Gly。',
+ 'Gly':'Gly 装到 ③ 后一直与它相连，终止水解后成为三肽的 C 端。',
+ 'mRNA':'SD 定位后，mRNA 随两次移位向左各走一个密码子。回收时整条释放。',
+ '50S':'50S 在起始位点确定后加入，23S rRNA 参与成肽。回收后与 30S 分开。',
+ '30S':'30S 用 16S rRNA 帮助定位和解码。回收后 IF3 帮它保持游离。',
+ 'IF3':'IF3 先结合 30S 防止过早组装。起始结束时离开，回收时再次结合 30S。',
+ 'IF1':'IF1 在起始时暂占 A 位，随后离开，让延长 tRNA 进入。',
+ 'IF2':'IF2 结合 GTP 招募 ①。50S 加入后，IF2 水解 GTP 并返回。',
+ 'EF-G':'同一个 EF-G 参与两次移位，最后还回来协助 RRF 回收核糖体。',
+ 'EF-Tu':'EF-Tu 先送 ②，换过 GTP 再送 ③。两次都在进位后离开。',
+ 'EF-Ts':'EF-Ts 在核糖体外帮助 EF-Tu 释放 GDP，然后离开，新 GTP 才能结合。',
+ 'RF3':'RF3 在肽链释放后促进释放因子离开，自己也会返回。',
+ 'RRF':'RRF 在终止后到来，与 EF-G 协作分开两个亚基后离开。',
+ 'FMT':'FMT 将甲酰基转交给起始 tRNA 上的 Met，随后离开。',
+ 'MetRS':'MetRS 选择 Met，用 ATP 活化后装到 ①，再离开。',
+ 'PheRS':'PheRS 选择 Phe，用 ATP 活化后装到 ②，再离开。',
+ 'GlyRS':'GlyRS 选择 Gly，用 ATP 活化后装到 ③，再离开。'
+};
+function pose(t,rf){
+ const obj={},r=(a,b)=>smooth((t-a)/(b-a)),pt=(id,frames)=>obj[id]=curve(t,frames);
+ const stop=r(14.28,14.81)+r(17.27,17.8),left=126*stop;
+ const mx=pX-left,my=537-116*(eu?r(7.36,7.82):r(7.06,7.57))+116*r(22.42,22.91);
+ obj.mRNA=[mx,my,1];
+ pt('50S',[[0,149,164,.55],[9.14,149,164,.55],[9.69,488,253,1,-47],[22.04,488,253],[22.58,149,164,.55,-46]]);
+ const scan=eu?-125*r(6.96,7.46)*(1-r(8.04,8.63)):0;
+ obj['30S']=[pX+scan,421,1];
+ const arrv=(from,to)=>r(from,to);
+ const delivery1=r(10.25,10.86),delivery2=r(15.14,15.61);
+ obj['①']=curve(t,[[0,770,Y-40],[8.29,770,Y-40],[8.86,pX,Y,1,-61],[14.28,pX,Y],[14.81,eX,Y],[14.97,eX,Y],[15.41,63,254,.88,-32]]);
+ if(eu){obj['①']=curve(t,[[0,770,Y-40],[6.04,770,Y-40],[6.69,pX,Y,1,-77],[14.28,pX,Y],[14.81,eX,Y],[14.97,eX,Y],[15.41,63,254,.88,-32]]);obj['①'][0]+=scan}
+ obj['②']=curve(t,[[0,890,Y-40],[10.25,890,Y-40],[10.86,aX,Y,1,-46],[14.28,aX,Y],[14.81,pX,Y],[17.27,pX,Y],[17.8,eX,Y],[18.02,eX,Y],[18.49,164,254,.88,-41]]);
+ obj['③']=curve(t,[[0,1010,Y-40],[15.14,1010,Y-40],[15.61,aX,Y,1,-54],[17.27,aX,Y],[17.8,pX,Y],[22.35,pX,Y],[22.83,265,254,.88,-34]]);
+ const tilt=[0,13*(delivery1-r(11.18,11.68)),13*(delivery2-r(15.72,15.99))];
+ const heads=['①','②','③'].map((id,i)=>{let [x,y]=obj[id],a=tilt[i]*Math.PI/180;return [x+134*Math.sin(a),y+126-134*Math.cos(a)]});
+ const residues=heads.map(([x,y],i)=>[x,y-39-(1-r(4.04+i*.07,4.48+i*.07))*59,1]);
+ const join1=r(13.15,13.72),join2=r(16.13,16.72),release=r(19.39,19.93);
+ for(let j=0;j<2;j++)residues[1][j]=lerp(residues[1][j],residues[2][j]-(j?43:79),join2);
+ for(let j=0;j<2;j++)residues[0][j]=lerp(residues[0][j],residues[1][j]-(j?43:79),join1);
+ for(let i=0;i<3;i++){
+   const a=residues[i];a[0]=lerp(a[0],432+i*96,release);a[1]=lerp(a[1],97,release);
+   obj[['Met','Phe','Gly'][i]]=a;
+ }
+ const activity={};
+ function actor(name,keys){
+   const home=[rack(dock.indexOf(name)),35,eu?.704:.86],traj=[[0,...home]];
+   for(const f of keys)traj.push(f.length===1?[f[0],...home]:f);
+   const p=pt(name,traj);activity[name]=clamp((p[1]-35)/35);
+ }
+ if(eu){
+  actor('IF3',[[6],[6.34,306,343],[9.19,306,343],[9.64],[22.42],[22.86,385,367]]);
+  actor('eIF1',[[6.04],[6.41,393,343,.87],[8.64,393,343,.87],[9.02]]);
+  actor('IF1',[[6.23],[6.62,618,341],[9.62,618,341],[9.98]]);
+  actor('IF2',[[5.04],[5.51,699,123],[6.05,699,123],[6.69,555,155],[9.04,555,155],[9.41]]);
+  actor('eIF5',[[6.39],[6.89,416,173],[9.06,416,173],[9.41]]);
+  for(let k of ['IF3','eIF1','IF1','IF2','eIF5'])obj[k][0]+=scan;
+  actor('eIF5B',[[9.12],[9.4,701,216],[9.7,701,216],[9.98]]);
+  actor('eIF4F',[[6.83],[7.26,215,517],[7.74,205,530],[8.23,210,530],[8.7,251,504],[9.39,251,504],[9.77]]);
+  actor('PABP',[[6.86],[7.28,999,493],[7.83,999,495],[21.7,999,495],[22.26,820,115,1,5,125],[22.48]]);
+  obj.PABP[0]-=left*(1-r(21.7,22.26));
+ }else{
+ actor('IF3',[[6.04],[6.52,220,337],[9.03,220,337],[9.53],[22.44],[22.94,385,367]]);
+ actor('IF1',[[6.4],[6.87,614,350],[9.21,614,350],[9.68]]);
+ actor('IF2',[[8],[8.28,701,126],[8.3,701,126],[8.87,563,182,1,-24],[9.54,563,182],[9.96]]);
+ }
+ actor('EF-G',[[14.01],[14.25,728,258],[14.82,728,258],[15.15],[17.02],[17.26,728,258],[17.81,728,258],[18.08],...(eu?[]:[[21.32],[21.75,748,304],[22.26,748,304],[22.76]])]);
+ actor('EF-Tu',[[10],[10.25,800,123],[10.87,714,269,1,-48],[11.16,714,269],[11.77,790,178],[12.44,790,178],[12.87,874,168],[15,874,168],[15.12,932,123],[15.62,714,269,1,-54],[15.73,714,269],[16.13,819,170],[16.4,819,170],[16.92]]);
+ actor('EF-Ts',[[12],[12.28,673,177],[12.51,673,177],[12.95],[16.02],[16.25,937,168],[16.5,937,168],[16.87]]);
+ if(eu){
+   actor('RF1',[[18.07],[18.76,aX,327],[21.76,aX,327],[22.23]]);
+   actor('RF3',[[18.05],[18.48,745,270],[19.02,745,270],[19.42]]);
+   actor('RRF',[[20.1],[20.66,745,290],[22.22,745,290],[22.72]]);
+ }else{
+ for(const f of ['RF1','RF2'])actor(f,f===rf?[[18.18],[18.79,aX,327],[20.31,aX,327],[20.83]]:[]);
+ actor('RF3',[[20.02],[20.3,738,237],[20.69,738,237],[21.05]]);
+ actor('RRF',[[21.05],[21.54,610,333],[22.17,610,333],[22.61]]);
+ actor('FMT',[[5],[5.32,863,127],[5.6,863,127],[5.99]]);
+ }
+ for(let i=0;i<3;i++){
+    const nm=['MetRS','PheRS','GlyRS'][i],delay=.08*i;
+    actor(nm,[[3+delay],[3.32+delay,bench[i],180],[3.95,bench[i],180],[4.14+delay,bench[i]+4,178],[4.43+delay]]);
+ }
+ const token=(key,base,fac,enter,reach,change,leave,park,dx=0,dy=43)=>{
+   const u=r(enter,reach)*(1-r(leave,park)),f=obj[fac];
+   obj[key]=[lerp(base,f[0]+dx,u),lerp(606,f[1]+dy,u),1];
+   return {key,spent:r(change,change+.07),progress:u};
+ };
+ const tokens=[];
+ for(let i=0;i<3;i++){
+   const key='ATP'+i,k=.08*i,u=r(3.19+k,3.57+k)*(1-r(4.27+k,4.76+k));
+   obj[key]=[lerp(50+i*79,bench[i],u),lerp(606,88,u)+r(4.04+k,4.48+k)*(1-r(4.27+k,4.76+k))*52+112*4*u*(1-u),1];
+   tokens.push({key,spent:r(3.65+k,3.76+k),progress:u});
+ }
+ const gsteps=[
+ ['IF2',7.93,8.26,9.59,9.69,10.06],
+ ['EF-Tu',9.81,10.25,11.13,12.32,12.65],
+ ['EF-G',13.82,14.25,14.51,14.89,15.21],
+ ['EF-Tu',12.55,12.94,15.72,16.32,16.76],
+ ['EF-G',16.82,17.26,17.48,17.91,18.23],
+ ['RF3',19.88,20.31,20.71,20.81,21.18],
+ ['EF-G',21.21,21.75,22.13,22.33,22.8]
+ ];
+ if(eu){
+   gsteps[0]=['IF2',5,5.5,8.91,9.1,9.48];
+   gsteps[5]=['RF3',18,18.46,19,19.06,19.45];
+   gsteps[6]=['eIF5B',9,9.43,9.65,9.74,10.09];
+ }
+ gsteps.forEach((ks,i)=>tokens.push(token('GTP'+i,305+i*77,...ks)));
+ pt('formyl',[[0,865,605],[5.14,865,605],[5.42,758,133],[5.53,758,142],[5.65,684,181,.8],[5.99,865,605]]);
+ if(eu)pt('formyl',[[0,865,605],[7.48,865,605],[7.92,73,406,1,-28],[8.4,75,406],[8.85,865,605,1,52],[20.71,865,605],[21.04,829,299],[22.12,829,299],[22.58,865,605]]);
+ pt('water',[[0,993,605],[19.03,993,605],[19.29,427,254,1,-148],[19.38,440,253],[19.49,488,257,.06]]);
+ return {obj,rf,t,heads,residues,activity,tilt,join1,join2,release,tokens,
+  sd:eu?0:r(7.31,7.83)*(1-r(10.01,10.7)),left,
+  form:r(5.5,5.59),load:[0,1,2].map((z,i)=>r(4.33+.07*i,4.47+.07*i)),water:r(19.33,19.43)};
+}
+function flowBuild(){
+ const svg=root;
+ let s=defs;
+ const obj=(id,body,extra='')=>`<g data-part="${id}" ${extra}>${body}</g>`;
+ s+=B(4,3,1072,64,16,'#eff0fa','#dfe1f1')+B(4,572,1072,79,16,'#eef4f7','#d8e5ec');
+ const rear=()=>B(-41,-20,82,40,20,'#fcfcff','#d5daec',1.2);
+ for(let i=0;i<dock.length;i++)s+=g(rack(i),35,`<g transform="scale(${eu?.70:.86})">${rear()}</g>`);
+ for(const x of bench)s+=B(x-53,90,106,280,44,'#eaf3f478','#deecee',1.3);
+ for(const x of [63,164,265])s+=B(x-47,240,94,140,33,'#e8f3f18a','#cfdfdf',1.2);
+ s+=T(102,482,'空载 tRNA 回收区',18,'#507177',600,'middle','id="returnLabel"');
+ s+=T(868,393,'氨基酸与 tRNA',19,'#486971',650,'middle','id="benchLabel"');
+ s+=L(252,584,252,638,'#c7d9db',2)+L(810,584,810,638,'#c7d9db',2)+L(929,584,929,638,'#c7d9db',2);
+ s+=`<g id="connecting">${L(-248,-60,-176,-39,'#63848b',2.3,'stroke-dasharray="4 4"')}</g>`;
+ s+=obj('50S',g(-320,-156,big())+T(0,-26,'50S',28,teal,750,'middle','id="bigLabel"')+T(0,24,'23S rRNA',22,teal,650,'middle','id="r23"'));
+ s+=obj('30S',g(-320,-326,small()+sites())+T(0,71,'30S   ·   16S rRNA',18,navy,650));
+ let tape=L(-199,0,422,0,'#478197',5)+B(-197,-19,97,38,12,'#ffedb3','#c58e3a',1.6)+T(-149,0,eu?'m⁷G · UTR':'AGGAGG',eu?16:19,'#825014',700)+T(-75,-18,eu?'':'SD',17,'#8e5914');
+ if(eu)tape+=circ(-197,0,11,'#784caf')+L(422,0,476,0,'#57809a',3)+T(502,0,'AAA',17,navy);
+ ['AUG','UUU','GGU','UAA'].forEach((cod,i)=>{
+   tape+=B(i*126-42,-19,84,38,10,i===3?'#ffe2ea':'white',i===3?'#c86883':'#7497a2',1.8)+T(i*126,0,cod,23,i===3?rose:navy,750,'middle',i===3?'id="flowStop" letter-spacing="2"':'letter-spacing="2"')
+ });
+ s+=obj('mRNA',tape+T(-219,0,'5′',19)+T(eu?542:444,0,'3′',19)+T(eu?504:510,eu?-36:0,'mRNA',19,navy,700,'middle','id="mrTag"'));
+ s+=`<g id="sdPairs">${Array.from({length:6},(_,k)=>L(-185+14*k,-55,-185+14*k,-20,'#896524',2,'stroke-dasharray="4 5"')).join('')}${B(-198,-89,99,36,11,'#f3ffff','#387d96',1.6)+T(-149,-72,'UCCUCC',19,navy,700)+T(-149,-111,'16S 末端',18,navy)}</g>`;
+ s+=`<g id="readbox">${B(-47,-24,94,48,13,'none',teal,4)}</g>`;
+ for(let i=0;i<3;i++)s+=obj(['①','②','③'][i],trna(i)+B(-30,91,60,29,10,ATint[i],AColor[i],2)+T(0,105,['UAC','AAG','CCG'][i],17,AColor[i],800,'middle','letter-spacing="1.4"'));
+ s+=`<g id="bridges">${Array.from({length:eu?10:8},()=>L(0,0,1,1,navy,4)).join('')}</g>`;
+ for(let i=0;i<3;i++)s+=obj(['Met','Phe','Gly'][i],residue(i,i===0?'Met':ALabel[i]));
+ s+=`<g id="rfbody">${Path('M-15 -10 Q-14 -43 10 -31 Q31 -28 21 10 L20 65 Q1 82 -21 64 L-21 16Z','#f6c4d5','#ab4668',2)+Path('M-6 -14 Q-31 -52 -107 -62','none','#c35879',6)}</g>`;
+ for(const f of dock){
+  const color=f==='RF1'||f==='RF2'?'#a72e57':cG;
+  s+=obj(f,B(-43,-22,86,44,21,color)+T(0,-1,eu?labelEU[f]||f:f,eu?20:19,'white',730));
+ }
+ for(let i=0;i<10;i++)s+=obj(i<3?'ATP'+i:'GTP'+(i-3),B(-32,-15,64,30,12,'#fce8b2','#dcb14f',1.35)+T(0,0,'',19,'#714610',700)+T(0,29,'',16,'#8e5811',650));
+ s+=obj('formyl',B(-51,-16,102,32,12,'#e5f0df','#a1c690')+T(0,-1,'甲酰供体',18,'#416320',700)+T(0,29,'',16,'#46682c'));
+ s+=obj('water',B(-34,-16,68,32,12,'#d9ecff','#91bbdc')+T(0,0,'H₂O',20,'#285b95',700));
+ s+=T(994,631,'',16,'#466477',600,'middle','id="waterText"');
+ s+=`<g id="followPin">${B(-56,-34,112,68,22,'none','#cc6b13',3.3)}</g>`;
+ if(eu)s=s.replaceAll('>50S<','>60S<').replaceAll('>23S rRNA<','>28S rRNA<').replaceAll('>30S   ·   16S rRNA<','>40S   ·   18S rRNA<').replaceAll('#c9eee7','#dddafa').replaceAll('#9bdbd0','#c3b9ed').replaceAll('#74c5b9','#aa9ce4').replaceAll('#61b4a8','#9a89d5').replaceAll('#62b9aa','#a090d9').replaceAll('#d1f4eb','#e5ddff');
+ svg.innerHTML=s.replaceAll('id="','id="'+pr).replaceAll('url(#','url(#'+pr);
+ for(const el of svg.querySelectorAll('[data-part]')){
+ const part=el.dataset.part;if(!followNames.includes(part))continue;
+ el.style.cursor='pointer';el.addEventListener('click',()=>chooseTrace(part));
+ }
+}
+const followNames=['①','②','③','Met','Phe','Gly','mRNA','30S','50S',...dock,'ATP0','ATP1','ATP2','GTP0','GTP1','GTP2','GTP3','GTP4','GTP5','GTP6','formyl','water'];
+let nodes,edges;
+const setTxt=(el,str)=>{if(el.textContent!==str)el.textContent=str};
+const attr=(el,k,v)=>{if(el.getAttribute(k)!==String(v))el.setAttribute(k,v)};
+const trans=(x,y,scale=1)=>'translate('+x.toFixed(2)+' '+y.toFixed(2)+') scale('+scale.toFixed(4)+')';
+function flowDraw(time){
+ let t=frac(time),d=pose(t,state.rf),o=d.obj;
+ const r=(a,b)=>smooth((t-a)/(b-a)),vis=(node,alpha)=>attr(node,'opacity',alpha.toFixed(3));
+ if(!nodes){flowBuild();nodes=Object.fromEntries(Array.from(root.querySelectorAll('[data-part]')).map(e=>[e.dataset.part,e]));edges=Array.from(sel('bridges').children)}
+ for(let id in nodes){
+  let el=nodes[id],pos=o[id],isTr=['①','②','③'].indexOf(id);
+  if(!pos)throw Error('无轨迹 '+id);
+  let tr=trans(...pos)+(isTr>=0?' rotate('+d.tilt[isTr]+' 0 126)':'');
+  attr(el,'transform',tr);
+  if(id in d.activity){
+    const a=d.activity[id],fill=el.firstElementChild;
+    attr(fill,'fill',a>.04?(id==='RF1'||id==='RF2'?'#ac375d':cG):'#e0def5');
+    attr(el.lastElementChild,'fill',a>.04?'#fff':'#453772');
+  }
+ }
+ const shifted=r(9.24,9.69)*(1-r(22.04,22.49));
+ attr(sel('bigLabel'),'x',-309*shifted);attr(sel('bigLabel'),'y',-25-68*shifted);
+ attr(sel('r23'),'x',-309*shifted);attr(sel('r23'),'y',24-84*shifted);
+ vis(sel('r23'),1);
+  const smallLabels=nodes['30S'].querySelectorAll('text');
+  smallLabels.forEach((e,i)=>vis(e,1-smooth((44-Math.abs(o.mRNA[1]-(i===3?492:467)))/17)));
+  attr(sel('returnLabel'),'y',482-88*r(22.12,22.38));vis(sel('benchLabel'),1-r(6.75,7.25));
+  const link=sel('connecting').firstChild;
+  attr(link,'transform',trans(o['50S'][0],o['50S'][1]));vis(link,shifted);
+ 
+ setTxt(sel('flowStop'),state.stop);setTxt(nodes.Met.querySelector('text'),!eu&&d.form>.5?'fMet':'Met');
+ const labelPos=o.mRNA;
+ attr(sel('sdPairs'),'transform',trans(labelPos[0]+47*(1-d.sd),labelPos[1]+29*(1-d.sd),.35+.65*d.sd));vis(sel('sdPairs'),d.sd);
+ const codon=Math.min(3,Math.max(0,(t-1.1)*3.8));
+ attr(sel('readbox'),'transform',trans(labelPos[0]+126*codon,labelPos[1]));vis(sel('readbox'),r(1,1.1)*(1-r(1.91,2.04)));
+ function edge(i,p,q,a,c=navy,w=4){
+   const e=edges[i];vis(e,a);
+   if(a>0){for(const [key,val] of [['x1',p[0]],['y1',p[1]],['x2',q[0]],['y2',q[1]],['stroke',c],['stroke-width',w]])attr(e,key,val)}
+ }
+ for(let i=0;i<3;i++){
+   edge(i,d.residues[i],d.heads[i],d.load[i]*(1-[smooth(d.join1*2-.5),smooth(d.join2*2-.5),d.water][i]));
+   edge(i+5,d.residues[i],o['ATP'+i],r(3.64+.08*i,3.77+.08*i)*(1-r(4.09+.07*i,4.24+.07*i)),'#9c710d',3.5);
+ }
+ if(eu){
+   edge(8,[o.mRNA[0]-197,o.mRNA[1]],o.eIF4F,r(7.35,7.61)*(1-r(9.41,9.56)),cG,3);
+   edge(9,[o.mRNA[0]+502,o.mRNA[1]+14],o.PABP,r(7.33,7.49)*(1-r(21.68,21.77)),cG,3);
+  }
+  edge(3,d.residues[0],d.residues[1],smooth(d.join1*2-.55));edge(4,d.residues[1],d.residues[2],smooth(d.join2*2-.55));
+ const engage=eu?r(18.5,18.8)*(1-r(21.8,22.17)):r(18.58,18.79)*(1-r(20.29,20.5));
+ attr(sel('rfbody'),'transform',trans(...o[eu?'RF1':state.rf]));vis(sel('rfbody'),engage);
+ for(const token of d.tokens){
+   const el=nodes[token.key],n=token.key.startsWith('ATP'),textEls=el.children,spent=token.spent>.5;
+   setTxt(textEls[1],spent?n?'AMP':'GDP':n?'ATP':'GTP');
+   setTxt(textEls[2],spent?(n?(t<4.5?'＋PPᵢ':'＋2Pᵢ'):'＋Pᵢ'):'');
+   vis(textEls[2],1-smooth(token.progress*10));
+   attr(textEls[0],'fill',spent?'#e7ebef':'#ffe8b0');attr(textEls[0],'stroke',spent?'#adc4cb':'#dbb869');attr(textEls[1],'fill',spent?'#466576':'#774612');
+ }
+ if(eu){
+  let adp=(t>=8.36&&t<9.7)||t>21.95;
+  setTxt(nodes.formyl.children[1],adp?'ADP + Pᵢ':'ATP 池');setTxt(nodes.formyl.children[2],t>9.7?'回收用':'扫描用');vis(nodes.formyl.children[2],(1-r(8.4,8.49)*(1-r(8.78,8.88)))*(1-r(20.75,20.86)*(1-r(22.48,22.56))));
+ }else{
+ setTxt(nodes.formyl.children[1],t<5.55?'甲酰供体':'THF');setTxt(nodes.formyl.children[2],t<5.55?'':'四氢叶酸');
+ }
+ vis(nodes.water,1-d.water);setTxt(sel('waterText'),t>19.42?'已参与水解':'');
+ const pin=sel('followPin');const chosen=eu&&followID==='RF2'?'RF1':followID;
+ vis(pin,o[chosen]?1:0);
+ if(o[chosen]){
+   const followID=chosen;
+   let [x,y,scale]=o[followID],k=followNames.indexOf(followID),w=k<3?118:k<6?92:k===6?(eu?780:763):k<=8?456:108,h=k<3?156:k<6?52:k===6?55:k===7?138:k===8?274:62;
+   if(k<3)y+=59;if(k===6)x+=eu?155:145;if(k===7)y+=20;
+   attr(pin,'transform',trans(x,y,scale));for(let [key,v] of Object.entries({x:-w/2,y:-h/2,width:w,height:h}))attr(pin.firstChild,key,v);
+ }
+ let caption=o[chosen]?(routeInfo[followID]||((followID===state.rf?'本次由 '+state.rf+' 进入 A 位，完成释放后返回。':'当前选择 '+state.rf+'，'+followID+' 留在上方待用。'))):timing[getCue(time)][1];
+ if(eu){
+    const i=getCue(time),idx=followNames.indexOf(chosen);
+    if(!o[chosen])caption=euCaps[i];
+    else if(idx===0)caption='① 携带未甲酰化的 Met，先加入 43S，再随小亚基寻找 AUG。';
+    else if(chosen==='②')caption='② 带 Phe 进入 A 位，接收 Met。移位后从 P 位交出二肽，再经 E 位退出。';
+    else if(chosen==='Phe')caption='Phe 装到 ② 上，先接收 Met，再作为二肽的一部分转移到 Gly 上。';
+    else if(chosen==='Met')caption='Met 直接成为肽链的 N 端，不需要 FMT。';
+    else if(chosen==='mRNA')caption='从 5′ 帽招募小亚基，扫描到起始 AUG，翻译完成后释放。';
+    else if(chosen==='30S')caption='40S 与起始 tRNA 先组装，随后从帽端向 3′ 方向扫描。';
+    else if(chosen==='50S')caption='60S 在起始密码子选定后加入，终止后由 ABCE1 协助拆分。';
+    else if(idx>8){const f=euf.find(v=>v.id===(labelEU[chosen]||chosen));caption=f?f.pitfall:caption}
+  }
+  if(o[chosen]&&chosen){
+    if(chosen.startsWith('ATP'))caption='合成酶用这份 ATP 活化 '+['Met','Phe','Gly'][+chosen.at(-1)]+'。AMP 随装载完成而释放，焦磷酸水解为两个无机磷酸。';
+    if(chosen.startsWith('GTP')){
+      const b=+chosen.at(-1),f=(eu?['eIF2','eEF1A','eEF2','eEF1A','eEF2','eRF3','eIF5B']:['IF2','EF-Tu','EF-G','EF-Tu','EF-G','RF3','EF-G'])[b];
+      caption='这份 GTP 由 '+f+' 用于'+['起始','第一次进位','第一次移位','第二次进位','第二次移位',eu?'终止':'释放因子周转',eu?'大亚基加入':'回收核糖体'][b]+'，水解后生成 GDP 和无机磷酸。'
+    }
+    if(chosen==='formyl')caption=eu?'扫描与回收各自取用 ATP。这里用同一格表示核苷酸池，不代表耗量。':'10-甲酰四氢叶酸供出甲酰基后变为四氢叶酸，Met 变为 fMet。';
+    if(chosen==='water')caption='水参与水解肽链与 ③ 之间的酯键。生成的新末端留在产物中，两处肽键均保留。';
+  }
+  txt(hintID,caption);
+}
+
+
+return {draw:flowDraw,items:followNames};
+}
+const euCaps=['40S、60S、起始 tRNA 与各因子都在场。','同一段编码序列，首个残基是 Met。','① 是真核起始 tRNA，② 和 ③ 用于延长。','三种合成酶分别识别对应的氨基酸和 tRNA。','三条 tRNA 各自带上一个氨基酸。','eIF2·GTP 招募 ①，Met 不经过甲酰化。','① 和起始因子先在 40S 上形成 43S 复合物。','eIF4F 结合帽端，PABP 结合尾部，43S 被招募。','小亚基带着 ① 扫描，在合适的 AUG 处停下。','eIF5B 帮助 60S 加入，形成 80S。','eEF1A 携带 ② 到 A 位试配。','eEF1A 水解 GTP 后离开，② 就位。','eEF1B 促进 eEF1A 释放 GDP、换上 GTP。','① 交出 Met，二肽留在 ② 上。','eEF2 促进移位，② 来到 P 位。','eEF1A 送来带着 Gly 的 ③。','② 把二肽接到 Gly 上，三肽留在 ③ 上。','eEF2 再促移位，A 位出现终止信号。','eRF1 识别全部三种终止密码子，eRF3 参与。','eRF3 水解 GTP 后离开，eRF1 促使三肽释放。','ABCE1 进入，与 eRF1 配合。','ABCE1 利用 ATP 循环促进核糖体拆分。','60S 离开，③ 和 mRNA 释放，40S 可再利用。','Met–Phe–Gly 已释放，三个 tRNA 都已回收。'];
+
+const $=id=>document.getElementById(id), all=q=>[...document.querySelectorAll(q)], txt=(id,v)=>{$(id).textContent=v}, html=(id,v)=>{$(id).innerHTML=v};
+const paths={list:'M8 6h13M8 12h13M8 18h13M3 6h.5M3 12h.5M3 18h.5',again:'M3 11a9 9 0 1 1 2 7M3 4v7h7',play:'M7 4v16l13-8z',pause:'M7 5v14M17 5v14',focus:'M4 9V4h5M15 4h5v5M4 15v5h5M20 15v5h-5',less:'M9 4v5H4M20 9h-5V4M4 15h5v5M15 20v-5h5',bolt:'M14 2 5 14h6l-1 8 9-12h-6z'};
+const icon=(id,size=19)=>`<svg width="${size}" height="${size}" aria-hidden="true" viewBox="0 0 24 24" fill="${id==='play'?'currentColor':'none'}" stroke="currentColor" stroke-width="${id==='pause'?3:1.9}" stroke-linecap="round" stroke-linejoin="round"><path d="${paths[id]}"/></svg>`;
+const state={step:0,page:'walk',factor:2,stop:'UAA',rf:'RF1',playing:false,speed:1,q:0,picks:Array(questions.length).fill(null)};
+const storeKey='ribows-quiz-1';
+try{const data=JSON.parse(localStorage.getItem(storeKey));if(Array.isArray(data)&&data.length===questions.length&&data.every(i=>i===null||[0,1,2,3].includes(i)))state.picks=data}catch{}
+const stageOf=n=>first.filter(x=>x<=n).length-1,number=x=>String(x).padStart(2,'0'),motion=()=>!matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+function selected(list,truth){list.forEach(b=>{const y=truth(b);b.classList.toggle('active',y);b.setAttribute('aria-pressed',y)})}
+function showPage(p){
+  pause();state.page=p;
+  for(const s of all('main > .section'))s.hidden=s.id!==p;
+  selected(all('[data-page]'),b=>b.dataset.page===p);
+  if(p==='quiz')quiz();
+  if(p==='factors'){if(mode!=='pair')aux=mode;factorShow(Math.min(state.factor,aux==='eu'?16:13))}
+  if(p==='walk')render(state.step,false);
+  window.scrollTo({top:0,behavior:'instant'});
+}
+function lower(i){selected(all('[data-sub]'),b=>b.dataset.sub===i);all('.below>.well').forEach(p=>p.hidden=p.id!==i)}
+function closeDialog(){if($('dlg').open)$('dlg').close()}
+function popup(title,body){txt('dlgTitle',title);html('modalbody',body);if(!$('dlg').open)$('dlg').showModal();$('dlg').scrollTop=0}
+function jump(k){return `<div class="jumpgrid">${lessons.map((s,i)=>stageOf(i)===k?`<button data-go="${i}" class="${state.step===i?'sel':''}"><span>${number(i+1)}</span>${capName(i)}</button>`:'').join('')}</div>`}
+function openMenu(){pause();popup('演示目录',chapters.map((c,i)=>'<h3>'+c+'</h3>'+jump(i)).join(''))}
+function power(){let n=+$('length').value;txt('lenval',n);html('amount',[
+ ['装载 '+n+' 个氨基酸',n+' ATP'],['进位 '+(n-1)+' 次',n-1+' GTP'],['移位 '+(n-1)+' 次',n-1+' GTP'],['形成肽键',n-1+' 个'],['高能磷酸键当量',4*n-2]].map((v,k)=>`<div class="${k===4?'total':''}">${v[0]}<b>${v[1]}</b></div>`).join(''))}
+const bac=makeFlow(false,'scene','hint'),euk=makeFlow(true,'euScene','euhint'),euStep=[3,6,6,5,6,6,7,7,9,8,13,10,12,14,18,18,21],bStep=[3,5,6,8,6,7,10,12,13,14,18,18,20,21];
+let clock=0,mode='pair',lastcue=-1,aux='bac',raf=0,stamp=0;
+lessons[0]=['从游离组分开始','上方是参加反应的蛋白质，右边是三条待装载的 tRNA。先找蓝色 ①，跟着它看完起始。','细菌 30S 小亚基负责定位和读码，50S 大亚基提供成肽中心。<b>起始 tRNA 直接进入 P 位</b>，之后的氨基酰-tRNA 从 A 位进入。','选“追踪”或点图里的分子，橙色框就会跟随它。底部是能量与反应物，反应后原位会显示产物。','16S rRNA|23S rRNA','尚未开始合成','两种亚基在开始时已经结合了吗？','没有。位置和起始 tRNA 确认后，大亚基才会加入。'];
+lessons[2][2]='mRNA 以 5′ → 3′ 写出时，反密码子按 3′ → 5′ 与它相对。<b>密码子的第 3 位</b>对应反密码子 5′ 端的第 1 位，常允许摆动配对。图中 UAC、AAG、CCG 按 3′ → 5′ 排列。后两条的末位 G 可与密码子末位 U 摆动配对。';
+euLessons[2][2]+=' 图中 UAC、AAG、CCG 按 3′ → 5′ 排列。后两条的 G 与密码子末位 U 发生摆动配对。';
+lessons[3][1]='三种氨基酰-tRNA 合成酶分别认出 Met、Phe 和 Gly。以 Met 为例，甲硫氨酰-tRNA 合成酶 MetRS 让它和 ATP 反应。';
+lessons[3][5]='每个氨基酸用 1 ATP，共 3 ATP';
+lessons[12][1]='观察右上方的 EF-Tu。它带着 GDP 离开 A 位，EF-Ts 帮它释放 GDP，换上新 GTP。';
+lessons[23]=['肽链留下，机器回收','最终产物是 fMet–Phe–Gly。三条空载 tRNA 已从核糖体离开，两个亚基也已分开。','留意 IF3。它回到 30S 上，防止 50S 过早结合。被释放的 mRNA 仍可以用于下一轮翻译。<b>肽链中的两根肽键都保留。</b>','一条更长的 mRNA 可以同时被多个核糖体读取。下方“多核糖体”展示三个核糖体在同一条长模板上的运动。','IF3|RRF','本轮完成','①、②、③ 用完会丢弃吗？','不会。它们能被合成酶再次装载，投入新的循环。'];
+chapters[0]='认识元件';chapters[5]='合成完成';
+const capName=(i)=>['游离组分','识别编码序列','tRNA 的两端','氨基酸活化','装载 tRNA','准备起始 tRNA','小亚基装配','定位 mRNA','选定起始密码子','大亚基加入','第一轮试配','第一轮进位','递送因子再生','第一轮成肽','第一轮移位','第二轮进位','第二轮成肽','第二轮移位','识别终止信号','水解释放三肽','释放因子周转','拆分核糖体','回收亚基与 RNA','合成完成'][i];
+function timecode(s){return number(Math.floor(s/60))+':'+number(Math.floor(s%60))}
+function flowLabel(id){
+ if(id==='water')return 'H₂O · 释放三肽';
+ if(id==='formyl')return mode==='eu'?'扫描与回收 ATP 池':mode==='bac'?'甲酰供体':'甲酰供体 / ATP 池';
+ if(id.startsWith('ATP'))return 'ATP · '+['Met','Phe','Gly'][+id.at(-1)]+' 活化';
+ if(id.startsWith('GTP'))return 'GTP · '+['起始','首次进位','首次移位','再次进位','再次移位','终止因子',mode==='eu'?'60S 加入':mode==='bac'?'核糖体回收':'回收 / 60S 加入'][+id.at(-1)];
+ let a=({'①':'① 起始 tRNA','②':'② Phe-tRNA','③':'③ Gly-tRNA','Met':'Met / fMet','30S':'30S','50S':'50S'})[id]||id,b=labelEU[id]||id;
+ if(mode==='eu')return id==='Met'?'Met':a.startsWith('①')||a.startsWith('②')||a.startsWith('③')?a:b;
+ if(mode==='pair'&&labelEU[id]&&b!==a)return a+' / '+b;
+ if(mode==='pair'&&id==='RF2')return 'RF2 / eRF1';
+ return a
+}
+function chooseTrace(id,force=false){
+ followID=!force&&followID===id?'':id;
+ $('track').value=followID;
+ drawTime(clock);
+}
+function setMode(m){
+ mode=m;$('mainPanel').dataset.modeCurrent=mode;
+ selected(all('button[data-mode]'),b=>b.dataset.mode===m);
+ const ids=m==='bac'?bac.items:m==='eu'?euk.items:[...new Set([...bac.items,...euk.items])];
+ if(!ids.includes(followID))followID='';
+ html('track','<option value="">全部元件</option>'+ids.map(id=>`<option value="${id}">${flowLabel(id)}</option>`).join(''));
+ $('track').value=followID;drawTime(clock,true);
+}
+function readPanel(i,isEu){
+ const s=(isEu?euLessons:lessons)[i].slice(),ff=isEu?euf:factors;
+ if(i===1||i===17||i===20||i===21)for(let j=0;j<s.length;j++)s[j]=s[j].replace(/UAA(?!、)/g,state.stop);
+ if(i===18&&!isEu)s[1]='A 位出现 '+state.stop+'，这次由 '+state.rf+' 识别。③ 和三肽仍留在 P 位。';
+ const tags=s[4].split('|').filter(Boolean).map(id=>`<button data-info="${ff.findIndex(o=>o.id===id)}" data-org="${isEu?'eu':'bac'}">${id}</button>`).join('');
+ const p=isEu?'readE':'readB';
+ html(p,`<div class="eyebrow">${isEu?'真核细胞质':'细菌'} · ${chapters[stageOf(i)]}</div><h2>${s.at(0)}</h2><p class="lead">${s[1]}</p><p>${s[2]}</p><div class="chips">${tags}</div><div class="cons">${icon('bolt')}${s[5]}</div><details class="check"><summary>${s[6]}</summary><p>${s[7]}</p></details>`);
+ $(p).querySelector('details').ontoggle=e=>{if(e.target.open)pause()};
+}
+function updateStop(i){
+ $('switcher').hidden=i<17||i>19;
+ txt('stopLabel',state.stop);
+ html('stopChoice',['UAA','UAG','UGA'].map(c=>`<button data-stop="${c}" class="${c===state.stop?'on':''}" aria-pressed="${c===state.stop}">${c}</button>`).join(''));
+ html('rfs',mode==='eu'?'三种均由 eRF1 识别':(state.stop==='UAA'?['RF1','RF2']:[state.stop==='UGA'?'RF2':'RF1']).map(f=>`<button data-rf="${f}" aria-pressed="${f===state.rf}" class="${f===state.rf?'on':''}">细菌 · ${f}</button>`).join(''));
+}
+function renderCue(i){
+ state.step=i;const k=stageOf(i);
+ txt('cue',capName(i));html('compare','<b>对照观察</b>'+diffNotes[i]);
+ readPanel(i,false);readPanel(i,true);
+ txt('noteTitle',capName(i));html('note',(mode==='eu'?'':'<b>细菌　</b>'+lessons[i][3])+(mode==='pair'?'<br>':'')+(mode==='bac'?'':'<b>真核　</b>'+euLessons[i][3]));
+ html('near',jump(k));
+ all('[data-act="prev"]').forEach(b=>b.disabled=!i);
+ all('[data-act="next"]').forEach(b=>b.disabled=i===23);
+ updateStop(i);
+}
+function drawTime(sec,force=false){
+ clock=Math.max(0,Math.min(seconds,sec));let i=getCue(clock);
+ if(force||lastcue!==i){renderCue(i);lastcue=i}
+ if(mode!=='eu')bac.draw(clock);if(mode!=='bac')euk.draw(clock);
+ $('scrub').value=clock;txt('elapsed',timecode(clock));
+ $('scrub').setAttribute('aria-valuetext',timecode(clock)+' '+capName(i));
+}
+function updatePlay(){html('play',icon(state.playing?'pause':'play',16)+(state.playing?'暂停':clock>=seconds?'重新播放':clock>0?'继续播放':'播放全程'))}
+function pause(){state.playing=false;cancelAnimationFrame(raf);stamp=0;updatePlay()}
+function playTick(now){
+ if(!state.playing)return;
+ if(!stamp)stamp=now;
+ let d=Math.min(.12,(now-stamp)/1000);
+ if(d>=.024){stamp=now;drawTime(clock+d*state.speed)}
+ if(clock>=seconds){pause();return}
+ raf=requestAnimationFrame(playTick)
+}
+function togglePlay(){if(state.playing)return pause();cancelAnimationFrame(raf);if(clock>=seconds)drawTime(0);state.playing=true;stamp=0;updatePlay();raf=requestAnimationFrame(playTick)}
+function render(i){drawTime(clock,true);updatePlay()}
+function glide(target){
+ const start=clock,duration=Math.min(2200,Math.max(620,Math.abs(target-start)*150)),beg=performance.now();
+ pause();
+ if(!motion()||Math.abs(target-start)<.01){drawTime(target);updatePlay();return}
+ function move(now){let t=clamp((now-beg)/duration);drawTime(lerp(start,target,smooth(t)));if(t<1)raf=requestAnimationFrame(move);else updatePlay()}
+ raf=requestAnimationFrame(move)
+}
+function go(i){
+ const far=Math.abs(i-state.step)>1||$('dlg').open||state.page!=='walk';
+ pause();closeDialog();if(state.page!=='walk')showPage('walk');
+ lower('notes');
+ const p=cueTime[i]+(i===0?0:.89*(cueTime[i+1]-cueTime[i]));
+ if(far){drawTime(p);updatePlay()}else glide(p);
+ if(!$('screen').classList.contains('big')&&($('mainPanel').getBoundingClientRect().top < -40))$('mainPanel').scrollIntoView({block:'start'});
+}
+function expand(){
+ const b=$('screen').classList.toggle('big');html('expand',icon(b?'less':'focus'));$('expand').setAttribute('aria-label',b?'还原演示图':'放大演示图');$('expand').title=b?'还原演示图':'放大演示图';
+}
+function factHTML(i,full,org=aux){
+ const isE=org==='eu',f=(isE?euf:factors)[i],k=(isE?euStep:bStep)[i];
+ if(!f)return '';
+ return `<div class="eyebrow">${isE?'真核细胞质':'细菌'} · ${f.stage}</div><h2>${f.id}<span>${f.name}</span></h2><p>${f.job}</p><h3>能量</h3><p>${f.energy}</p><h3>容易混淆的地方</h3><p>${f.pitfall}</p><button class="ctl main" data-visit="${k}" data-fo="${org}" data-name="${f.id}">回到动画追踪</button>`
+}
+function factorShow(i){
+ const ff=aux==='eu'?euf:factors;
+ state.factor=i;html('factorList','<div class="factorModes choice" style="grid-column:1/-1"><button data-fa="bac" class="'+(aux==='bac'?'active':'')+'">细菌</button><button data-fa="eu" class="'+(aux==='eu'?'active':'')+'">真核</button></div>'+['活化','起始','延长','终止','回收'].map(st=>'<h3>'+st+'</h3>'+ff.map((f,k)=>st===f.stage?`<button class="${k===i?'active':''}" aria-pressed="${k===i}" data-factor="${k}">${f.id}</button>`:'').join('')).join(''));
+ html('factorDetail',factHTML(i,true));
+}
+function visit(b){
+ const {fo,name,visit}=b.dataset;
+ closeDialog();pause();showPage('walk');setMode(fo);
+ if(['RF1','RF2'].includes(name)){state.stop='UAA';state.rf=name}
+ followID=({'16S rRNA':'30S','18S rRNA':'30S','23S rRNA':'50S','28S rRNA':'50S',aaRS:'MetRS'})[name]||Object.keys(labelEU).find(x=>labelEU[x]===name)||name;
+ $('track').value=followID;drawTime(cueTime[+visit]+.15,true);togglePlay();
+}
+$('scrub').oninput=e=>{pause();drawTime(+e.target.value);updatePlay()};
+$('track').onchange=e=>chooseTrace(e.target.value,true);
+all('[data-mode]').forEach(b=>b.onclick=()=>setMode(b.dataset.mode));
+function switchStop(x){
+ const old=state.rf;
+ pause();
+ const pick=x.rf||(x.stop==='UGA'?'RF2':'RF1');
+ const commit=()=>{state.stop=x.stop||state.stop;state.rf=pick;drawTime(clock,true)};
+ if(old===pick||clock<=cueTime[18]||mode==='eu'||!motion()){commit();return}
+ const target=clock,beg=performance.now(),a=cueTime[18];
+ function rewind(now){let f=clamp((now-beg)/650);drawTime(lerp(target,a,smooth(f)));if(f<1)raf=requestAnimationFrame(rewind);else{commit();glide(target)}}
+ raf=requestAnimationFrame(rewind);
+}
+
+function quiz(){
+ const idx=state.q,q=questions[idx],p=state.picks,reply=p[idx],done=p.filter(x=>x!==null).length,right=p.filter((z,i)=>z===questions[i].answer).length;
+ txt('qmark','已答 '+done+' / 20 · 答对 '+right+' 题');
+ html('qarea',`<article class="panel qbox"><div class="by"><span class="eyebrow">${q.section} · 单选题</span><span class="counter">${idx+1} / 20</span></div><h2>${q.q}</h2><div class="answers">${q.opts.map((opt,i)=>`<button data-pick="${i}" class="${reply===null?'':i===q.answer?'good':i===reply?'bad':''}" aria-pressed="${reply===i}"><span>${'ABCD'[i]}</span>${opt}</button>`).join('')}</div>${reply===null?'':`<div class="explain" role="status"><b>${reply===q.answer?'答对了':'你选了 '+ 'ABCD'[reply]+'，正确答案为 '+ 'ABCD'[q.answer]}。</b>${q.why}</div>`}<div class="actions"><button data-q="${idx-1}" class="ctl" ${idx?'':'disabled'}>上一题</button>${reply!==null?'<button class="ctl clear" id="undoPick">重做本题</button>':''}<button class="ctl main" data-q="${idx===19?p.indexOf(null):idx+1}" ${idx===19&&done===20?'disabled':''}>${idx===19?'跳到未答题':'下一题'}</button></div></article><aside class="panel well"><h3>答题记录</h3><div class="qgrid">${p.map((z,i)=>`<button data-q="${i}" class="${i===idx?'cur ':''}${z===null?'':z===questions[i].answer?'yes':'no'}">${i+1}</button>`).join('')}</div><p class="underText">绿色为答对，红色为答错。</p>${done===20?'<h3 style="margin-top:16px">本轮正确率 '+right*5+'%</h3>':''}<div class="choice" style="margin-top:14px">${done>right?'<button id="wrongQ">查看下一道错题</button>':''}${done?'<button id="clearQuiz">清空重做</button>':''}</div></aside>`);
+ try{localStorage.setItem(storeKey,JSON.stringify(p))}catch{}
+}
+$('catalog').onclick=openMenu;$('close').onclick=closeDialog;
+$('dlg').addEventListener('click',e=>{if(e.target===$('dlg')&&(e.clientX<$('dlg').getBoundingClientRect().left||e.clientX>$('dlg').getBoundingClientRect().right))closeDialog()});
+$('play').onclick=togglePlay;$('expand').onclick=expand;$('replay').onclick=()=>{const was=state.playing;pause();drawTime(0);updatePlay();if(was)togglePlay()};
+$('speed').onclick=()=>{const a=[1,1.5,2,.5,.75];state.speed=a[(a.indexOf(state.speed)+1)%a.length];txt('speed',state.speed+'×')};
+$('length').oninput=power;
+all('[data-icon]').forEach(b=>b.insertAdjacentHTML('afterbegin',icon(b.dataset.icon)));
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b||b.disabled)return;
+ const x=b.dataset;
+ if('page' in x)return showPage(x.page);
+ if('sub' in x){pause();return lower(x.sub)}
+ if('factor' in x)return factorShow(+x.factor);
+ if('visit' in x)return visit(b);
+ if('fa' in x){aux=x.fa;return factorShow(0)}
+ if('info' in x){pause();popup('因子速查','<div class="factorDetail" style="padding:0">'+factHTML(+x.info,false,x.org)+'</div>');return}
+ if('go' in x)return go(+x.go);
+ if('act' in x)return go(Math.max(0,Math.min(23,state.step+(x.act==='next'?1:-1))));
+ if('len' in x){$('length').value=x.len;return power()}
+ if('stop' in x||'rf' in x)return switchStop(x);
+ if('q' in x){state.q=+x.q;quiz();if(innerWidth<851)$('quiz').scrollIntoView();return}
+ if('pick' in x){state.picks[state.q]=+x.pick;return quiz()}
+ if(b.id==='undoPick'){state.picks[state.q]=null;return quiz()}
+ if(b.id==='wrongQ'){for(let i=1;i<=20;i++){const k=(state.q+i)%20;if(state.picks[k]!=null&&state.picks[k]!==questions[k].answer){state.q=k;quiz();break}}}
+ if(b.id==='clearQuiz')popup('重新开始','<p>这会清空本轮 20 道题的作答记录。</p><div class="row" style="margin-top:20px"><button class="ctl" id="cancelClear">保留记录</button><button class="ctl main" id="confirmClear">清空重做</button></div>');
+ if(b.id==='cancelClear')closeDialog();
+ if(b.id==='confirmClear'){state.picks.fill(null);state.q=0;closeDialog();quiz()}
+});
+document.addEventListener('keydown',e=>{
+ if($('dlg').open||state.page!=='walk'||e.altKey||e.metaKey||e.ctrlKey||e.target.closest('input,select,textarea,#codes,#bill'))return;
+ if(e.key==='Escape'&&$('screen').classList.contains('big'))expand();
+ if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();go(Math.min(23,Math.max(0,state.step+(e.key==='ArrowRight'?1:-1))))}
+ if(e.code==='Space'&&!e.target.closest('button,summary')){e.preventDefault();togglePlay()}
+});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});
+html('expand',icon('focus'));power();updatePlay();setMode("pair");
+const sheet=$('paper');
+function printSetup(){
+ pause();
+ const saved=[state.stop,state.rf,followID];state.stop='UAA';state.rf='RF1';followID='';
+ const plates=[];
+ try{
+ for(let i=0;i<24;i++){
+ const s=cueTime[i]+[0,.77,.50,.84,.91,.98,.91,.9,.92,.995,.94,.86,.33,.8,.86,.99,.88,.92,.92,.99,.94,.71,.99,1][i]*(cueTime[i+1]-cueTime[i]);
+ bac.draw(s);euk.draw(s);
+ function panel(id,h,less){const pic=$(id).outerHTML.replaceAll('id="','id="print'+i+'-').replaceAll('url(#','url(#print'+i+'-');
+ return '<div><h3>'+h+' · '+less[i][0]+'</h3>'+pic+'<p>'+less[i][1]+'</p></div>'}
+ plates.push('<article><h2>'+number(i+1)+'　'+capName(i)+'<span>细菌与真核翻译　/　'+timecode(s)+'</span></h2><p class="comp">'+diffNotes[i]+'</p><div class="pp">'+panel('scene','细菌',lessons)+panel('euScene','真核胞质',euLessons)+'</div></article>');
+ }
+ sheet.innerHTML=plates.join('');
+ }finally{
+ [state.stop,state.rf,followID]=saved;bac.draw(clock);euk.draw(clock);updatePlay();
+ }
+}
+window.addEventListener('beforeprint',printSetup);
+window.addEventListener('afterprint',()=>sheet.replaceChildren());
+$('allPrint').onclick=()=>{pause();window.print()};
+
+
+})();
+</script></body></html>
